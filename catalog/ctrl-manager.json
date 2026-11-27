@@ -1,0 +1,6 @@
+{ "id": "ctrl-manager", "name": "CTRL Manager", "author": "tonyalonsotech", "repo": "tonyalonsotech/CTRL-Manager",
+  "kind": "effect", "style": "utility", "tags": [],
+  "license": "AGPL-3.0-only",
+  "summary": "One or two sentences: what the plugin does.",
+  "asset_pattern": "CTRL-Manager-[0-9]*-mpc-armv7.zip",
+  "screenshot": "https://raw.githubusercontent.com/tonyalonsotech/CTRL-Manager/v0.1.0/docs/preview.png" }

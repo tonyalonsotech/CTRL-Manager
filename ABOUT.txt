@@ -1,0 +1,1 @@
+CTRL Manager: one paragraph about the plugin, shown in Plugin Manager (the manifest's "about").
