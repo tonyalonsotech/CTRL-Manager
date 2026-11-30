@@ -1,0 +1,5788 @@
+{
+ "name": "CTRL Manager",
+ "params": [
+  {
+   "key": "noop",
+   "name": "Nothing",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "status",
+   "name": "Status",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "status_err",
+   "name": "Status error",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "st_kind",
+   "name": "Status kind",
+   "options": [
+    "ok",
+    "err"
+   ],
+   "live": true
+  },
+  {
+   "key": "prog",
+   "name": "Progress",
+   "options": [
+    "p00",
+    "p01",
+    "p02",
+    "p03",
+    "p04",
+    "p05",
+    "p06",
+    "p07",
+    "p08",
+    "p09",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17",
+    "p18",
+    "p19",
+    "p20"
+   ],
+   "live": true
+  },
+  {
+   "key": "refresh",
+   "name": "Refresh",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "update_all",
+   "name": "Update all",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "apply",
+   "name": "Apply",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "refresh_vis",
+   "name": "Refresh shown",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "updall_vis",
+   "name": "Update all shown",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "apply_vis",
+   "name": "Apply shown",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "confirm",
+   "name": "Apply dialog",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "confirm_ok",
+   "name": "Apply OK",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "confirm_cancel",
+   "name": "Apply cancel",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "c_l1",
+   "name": "Apply line 1",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "c_l2",
+   "name": "Apply line 2",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "c_l3",
+   "name": "Apply line 3",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "c_l4",
+   "name": "Apply line 4",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "c_l5",
+   "name": "Apply line 5",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "c_l6",
+   "name": "Apply line 6",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r1_vis",
+   "name": "Row 1 shown",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "r1_icon",
+   "name": "Row 1 icon",
+   "options": [
+    "none",
+    "giant",
+    "mixbus",
+    "duck",
+    "manager",
+    "generic",
+    "dj",
+    "hymn",
+    "multiband",
+    "ogre",
+    "mini"
+   ],
+   "live": true
+  },
+  {
+   "key": "r1_name",
+   "name": "Row 1 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r1_desc1",
+   "name": "Row 1 text 1",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r1_desc2",
+   "name": "Row 1 text 2",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r1_type",
+   "name": "Row 1 type",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r1_ver",
+   "name": "Row 1 version",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r1_state",
+   "name": "Row 1 state",
+   "options": [
+    "none",
+    "install",
+    "update",
+    "installed",
+    "q_install",
+    "q_update",
+    "unavailable"
+   ],
+   "live": true
+  },
+  {
+   "key": "r1_act",
+   "name": "Row 1 button",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "r2_vis",
+   "name": "Row 2 shown",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "r2_icon",
+   "name": "Row 2 icon",
+   "options": [
+    "none",
+    "giant",
+    "mixbus",
+    "duck",
+    "manager",
+    "generic",
+    "dj",
+    "hymn",
+    "multiband",
+    "ogre",
+    "mini"
+   ],
+   "live": true
+  },
+  {
+   "key": "r2_name",
+   "name": "Row 2 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r2_desc1",
+   "name": "Row 2 text 1",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r2_desc2",
+   "name": "Row 2 text 2",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r2_type",
+   "name": "Row 2 type",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r2_ver",
+   "name": "Row 2 version",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r2_state",
+   "name": "Row 2 state",
+   "options": [
+    "none",
+    "install",
+    "update",
+    "installed",
+    "q_install",
+    "q_update",
+    "unavailable"
+   ],
+   "live": true
+  },
+  {
+   "key": "r2_act",
+   "name": "Row 2 button",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "r3_vis",
+   "name": "Row 3 shown",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "r3_icon",
+   "name": "Row 3 icon",
+   "options": [
+    "none",
+    "giant",
+    "mixbus",
+    "duck",
+    "manager",
+    "generic",
+    "dj",
+    "hymn",
+    "multiband",
+    "ogre",
+    "mini"
+   ],
+   "live": true
+  },
+  {
+   "key": "r3_name",
+   "name": "Row 3 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r3_desc1",
+   "name": "Row 3 text 1",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r3_desc2",
+   "name": "Row 3 text 2",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r3_type",
+   "name": "Row 3 type",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r3_ver",
+   "name": "Row 3 version",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r3_state",
+   "name": "Row 3 state",
+   "options": [
+    "none",
+    "install",
+    "update",
+    "installed",
+    "q_install",
+    "q_update",
+    "unavailable"
+   ],
+   "live": true
+  },
+  {
+   "key": "r3_act",
+   "name": "Row 3 button",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "r4_vis",
+   "name": "Row 4 shown",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "r4_icon",
+   "name": "Row 4 icon",
+   "options": [
+    "none",
+    "giant",
+    "mixbus",
+    "duck",
+    "manager",
+    "generic",
+    "dj",
+    "hymn",
+    "multiband",
+    "ogre",
+    "mini"
+   ],
+   "live": true
+  },
+  {
+   "key": "r4_name",
+   "name": "Row 4 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r4_desc1",
+   "name": "Row 4 text 1",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r4_desc2",
+   "name": "Row 4 text 2",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r4_type",
+   "name": "Row 4 type",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r4_ver",
+   "name": "Row 4 version",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r4_state",
+   "name": "Row 4 state",
+   "options": [
+    "none",
+    "install",
+    "update",
+    "installed",
+    "q_install",
+    "q_update",
+    "unavailable"
+   ],
+   "live": true
+  },
+  {
+   "key": "r4_act",
+   "name": "Row 4 button",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "r5_vis",
+   "name": "Row 5 shown",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "r5_icon",
+   "name": "Row 5 icon",
+   "options": [
+    "none",
+    "giant",
+    "mixbus",
+    "duck",
+    "manager",
+    "generic",
+    "dj",
+    "hymn",
+    "multiband",
+    "ogre",
+    "mini"
+   ],
+   "live": true
+  },
+  {
+   "key": "r5_name",
+   "name": "Row 5 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r5_desc1",
+   "name": "Row 5 text 1",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r5_desc2",
+   "name": "Row 5 text 2",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r5_type",
+   "name": "Row 5 type",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r5_ver",
+   "name": "Row 5 version",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r5_state",
+   "name": "Row 5 state",
+   "options": [
+    "none",
+    "install",
+    "update",
+    "installed",
+    "q_install",
+    "q_update",
+    "unavailable"
+   ],
+   "live": true
+  },
+  {
+   "key": "r5_act",
+   "name": "Row 5 button",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "r6_vis",
+   "name": "Row 6 shown",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "r6_icon",
+   "name": "Row 6 icon",
+   "options": [
+    "none",
+    "giant",
+    "mixbus",
+    "duck",
+    "manager",
+    "generic",
+    "dj",
+    "hymn",
+    "multiband",
+    "ogre",
+    "mini"
+   ],
+   "live": true
+  },
+  {
+   "key": "r6_name",
+   "name": "Row 6 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r6_desc1",
+   "name": "Row 6 text 1",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r6_desc2",
+   "name": "Row 6 text 2",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r6_type",
+   "name": "Row 6 type",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r6_ver",
+   "name": "Row 6 version",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r6_state",
+   "name": "Row 6 state",
+   "options": [
+    "none",
+    "install",
+    "update",
+    "installed",
+    "q_install",
+    "q_update",
+    "unavailable"
+   ],
+   "live": true
+  },
+  {
+   "key": "r6_act",
+   "name": "Row 6 button",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "ps_status",
+   "name": "Presets status",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "ps_status_err",
+   "name": "Presets error",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "ps_kind",
+   "name": "Presets status kind",
+   "options": [
+    "ok",
+    "err"
+   ],
+   "live": true
+  },
+  {
+   "key": "ps_bar",
+   "name": "Presets bar shown",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "ps_refresh",
+   "name": "Presets refresh",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "f_plugin_btn",
+   "name": "Plugin filter",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "f_type_btn",
+   "name": "Type filter",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "f_artist_btn",
+   "name": "Artist filter",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "f_plugin_txt",
+   "name": "Plugin filter text",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "f_type_txt",
+   "name": "Type filter text",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "f_artist_txt",
+   "name": "Artist filter text",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "excl_btn",
+   "name": "Exclude custom tables",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "excl",
+   "name": "Exclude custom tables on",
+   "options": [
+    "hidden",
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "h_name",
+   "name": "Sort name shown",
+   "options": [
+    "none",
+    "up",
+    "down"
+   ],
+   "live": true
+  },
+  {
+   "key": "h_artist",
+   "name": "Sort artist shown",
+   "options": [
+    "none",
+    "up",
+    "down"
+   ],
+   "live": true
+  },
+  {
+   "key": "h_plugin",
+   "name": "Sort plugin shown",
+   "options": [
+    "none",
+    "up",
+    "down"
+   ],
+   "live": true
+  },
+  {
+   "key": "h_type",
+   "name": "Sort type shown",
+   "options": [
+    "none",
+    "up",
+    "down"
+   ],
+   "live": true
+  },
+  {
+   "key": "h_tables",
+   "name": "Sort tables shown",
+   "options": [
+    "none",
+    "up",
+    "down"
+   ],
+   "live": true
+  },
+  {
+   "key": "h_rel",
+   "name": "Sort rel shown",
+   "options": [
+    "none",
+    "up",
+    "down"
+   ],
+   "live": true
+  },
+  {
+   "key": "s_name",
+   "name": "Sort by name",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "s_artist",
+   "name": "Sort by artist",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "s_plugin",
+   "name": "Sort by plugin",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "s_type",
+   "name": "Sort by type",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "s_tables",
+   "name": "Sort by tables",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "s_rel",
+   "name": "Sort by rel",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "p1_vis",
+   "name": "Preset 1 shown",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "p1_icon",
+   "name": "Preset 1 icon",
+   "options": [
+    "none",
+    "giant",
+    "mixbus",
+    "duck",
+    "manager",
+    "generic",
+    "dj",
+    "hymn",
+    "multiband",
+    "ogre",
+    "mini"
+   ],
+   "live": true
+  },
+  {
+   "key": "p1_name",
+   "name": "Preset 1 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "p1_artist",
+   "name": "Preset 1 artist",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "p1_plugin",
+   "name": "Preset 1 plugin",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "p1_type",
+   "name": "Preset 1 type",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "p1_tabs",
+   "name": "Preset 1 tables",
+   "options": [
+    "none",
+    "t1",
+    "t2",
+    "t3"
+   ],
+   "live": true
+  },
+  {
+   "key": "p1_rel",
+   "name": "Preset 1 released",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "p1_state",
+   "name": "Preset 1 state",
+   "options": [
+    "none",
+    "download",
+    "downloaded",
+    "not_installed",
+    "needs_giant",
+    "tables_missing",
+    "busy"
+   ],
+   "live": true
+  },
+  {
+   "key": "p1_act",
+   "name": "Preset 1 button",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "p1_pv",
+   "name": "Preset 1 preview",
+   "options": [
+    "none",
+    "play",
+    "stop",
+    "loading"
+   ],
+   "live": true
+  },
+  {
+   "key": "p1_pvbtn",
+   "name": "Preset 1 play",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "p2_vis",
+   "name": "Preset 2 shown",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "p2_icon",
+   "name": "Preset 2 icon",
+   "options": [
+    "none",
+    "giant",
+    "mixbus",
+    "duck",
+    "manager",
+    "generic",
+    "dj",
+    "hymn",
+    "multiband",
+    "ogre",
+    "mini"
+   ],
+   "live": true
+  },
+  {
+   "key": "p2_name",
+   "name": "Preset 2 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "p2_artist",
+   "name": "Preset 2 artist",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "p2_plugin",
+   "name": "Preset 2 plugin",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "p2_type",
+   "name": "Preset 2 type",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "p2_tabs",
+   "name": "Preset 2 tables",
+   "options": [
+    "none",
+    "t1",
+    "t2",
+    "t3"
+   ],
+   "live": true
+  },
+  {
+   "key": "p2_rel",
+   "name": "Preset 2 released",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "p2_state",
+   "name": "Preset 2 state",
+   "options": [
+    "none",
+    "download",
+    "downloaded",
+    "not_installed",
+    "needs_giant",
+    "tables_missing",
+    "busy"
+   ],
+   "live": true
+  },
+  {
+   "key": "p2_act",
+   "name": "Preset 2 button",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "p2_pv",
+   "name": "Preset 2 preview",
+   "options": [
+    "none",
+    "play",
+    "stop",
+    "loading"
+   ],
+   "live": true
+  },
+  {
+   "key": "p2_pvbtn",
+   "name": "Preset 2 play",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "p3_vis",
+   "name": "Preset 3 shown",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "p3_icon",
+   "name": "Preset 3 icon",
+   "options": [
+    "none",
+    "giant",
+    "mixbus",
+    "duck",
+    "manager",
+    "generic",
+    "dj",
+    "hymn",
+    "multiband",
+    "ogre",
+    "mini"
+   ],
+   "live": true
+  },
+  {
+   "key": "p3_name",
+   "name": "Preset 3 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "p3_artist",
+   "name": "Preset 3 artist",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "p3_plugin",
+   "name": "Preset 3 plugin",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "p3_type",
+   "name": "Preset 3 type",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "p3_tabs",
+   "name": "Preset 3 tables",
+   "options": [
+    "none",
+    "t1",
+    "t2",
+    "t3"
+   ],
+   "live": true
+  },
+  {
+   "key": "p3_rel",
+   "name": "Preset 3 released",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "p3_state",
+   "name": "Preset 3 state",
+   "options": [
+    "none",
+    "download",
+    "downloaded",
+    "not_installed",
+    "needs_giant",
+    "tables_missing",
+    "busy"
+   ],
+   "live": true
+  },
+  {
+   "key": "p3_act",
+   "name": "Preset 3 button",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "p3_pv",
+   "name": "Preset 3 preview",
+   "options": [
+    "none",
+    "play",
+    "stop",
+    "loading"
+   ],
+   "live": true
+  },
+  {
+   "key": "p3_pvbtn",
+   "name": "Preset 3 play",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "p4_vis",
+   "name": "Preset 4 shown",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "p4_icon",
+   "name": "Preset 4 icon",
+   "options": [
+    "none",
+    "giant",
+    "mixbus",
+    "duck",
+    "manager",
+    "generic",
+    "dj",
+    "hymn",
+    "multiband",
+    "ogre",
+    "mini"
+   ],
+   "live": true
+  },
+  {
+   "key": "p4_name",
+   "name": "Preset 4 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "p4_artist",
+   "name": "Preset 4 artist",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "p4_plugin",
+   "name": "Preset 4 plugin",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "p4_type",
+   "name": "Preset 4 type",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "p4_tabs",
+   "name": "Preset 4 tables",
+   "options": [
+    "none",
+    "t1",
+    "t2",
+    "t3"
+   ],
+   "live": true
+  },
+  {
+   "key": "p4_rel",
+   "name": "Preset 4 released",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "p4_state",
+   "name": "Preset 4 state",
+   "options": [
+    "none",
+    "download",
+    "downloaded",
+    "not_installed",
+    "needs_giant",
+    "tables_missing",
+    "busy"
+   ],
+   "live": true
+  },
+  {
+   "key": "p4_act",
+   "name": "Preset 4 button",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "p4_pv",
+   "name": "Preset 4 preview",
+   "options": [
+    "none",
+    "play",
+    "stop",
+    "loading"
+   ],
+   "live": true
+  },
+  {
+   "key": "p4_pvbtn",
+   "name": "Preset 4 play",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "p5_vis",
+   "name": "Preset 5 shown",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "p5_icon",
+   "name": "Preset 5 icon",
+   "options": [
+    "none",
+    "giant",
+    "mixbus",
+    "duck",
+    "manager",
+    "generic",
+    "dj",
+    "hymn",
+    "multiband",
+    "ogre",
+    "mini"
+   ],
+   "live": true
+  },
+  {
+   "key": "p5_name",
+   "name": "Preset 5 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "p5_artist",
+   "name": "Preset 5 artist",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "p5_plugin",
+   "name": "Preset 5 plugin",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "p5_type",
+   "name": "Preset 5 type",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "p5_tabs",
+   "name": "Preset 5 tables",
+   "options": [
+    "none",
+    "t1",
+    "t2",
+    "t3"
+   ],
+   "live": true
+  },
+  {
+   "key": "p5_rel",
+   "name": "Preset 5 released",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "p5_state",
+   "name": "Preset 5 state",
+   "options": [
+    "none",
+    "download",
+    "downloaded",
+    "not_installed",
+    "needs_giant",
+    "tables_missing",
+    "busy"
+   ],
+   "live": true
+  },
+  {
+   "key": "p5_act",
+   "name": "Preset 5 button",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "p5_pv",
+   "name": "Preset 5 preview",
+   "options": [
+    "none",
+    "play",
+    "stop",
+    "loading"
+   ],
+   "live": true
+  },
+  {
+   "key": "p5_pvbtn",
+   "name": "Preset 5 play",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "p6_vis",
+   "name": "Preset 6 shown",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "p6_icon",
+   "name": "Preset 6 icon",
+   "options": [
+    "none",
+    "giant",
+    "mixbus",
+    "duck",
+    "manager",
+    "generic",
+    "dj",
+    "hymn",
+    "multiband",
+    "ogre",
+    "mini"
+   ],
+   "live": true
+  },
+  {
+   "key": "p6_name",
+   "name": "Preset 6 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "p6_artist",
+   "name": "Preset 6 artist",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "p6_plugin",
+   "name": "Preset 6 plugin",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "p6_type",
+   "name": "Preset 6 type",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "p6_tabs",
+   "name": "Preset 6 tables",
+   "options": [
+    "none",
+    "t1",
+    "t2",
+    "t3"
+   ],
+   "live": true
+  },
+  {
+   "key": "p6_rel",
+   "name": "Preset 6 released",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "p6_state",
+   "name": "Preset 6 state",
+   "options": [
+    "none",
+    "download",
+    "downloaded",
+    "not_installed",
+    "needs_giant",
+    "tables_missing",
+    "busy"
+   ],
+   "live": true
+  },
+  {
+   "key": "p6_act",
+   "name": "Preset 6 button",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "p6_pv",
+   "name": "Preset 6 preview",
+   "options": [
+    "none",
+    "play",
+    "stop",
+    "loading"
+   ],
+   "live": true
+  },
+  {
+   "key": "p6_pvbtn",
+   "name": "Preset 6 play",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "p7_vis",
+   "name": "Preset 7 shown",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "p7_icon",
+   "name": "Preset 7 icon",
+   "options": [
+    "none",
+    "giant",
+    "mixbus",
+    "duck",
+    "manager",
+    "generic",
+    "dj",
+    "hymn",
+    "multiband",
+    "ogre",
+    "mini"
+   ],
+   "live": true
+  },
+  {
+   "key": "p7_name",
+   "name": "Preset 7 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "p7_artist",
+   "name": "Preset 7 artist",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "p7_plugin",
+   "name": "Preset 7 plugin",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "p7_type",
+   "name": "Preset 7 type",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "p7_tabs",
+   "name": "Preset 7 tables",
+   "options": [
+    "none",
+    "t1",
+    "t2",
+    "t3"
+   ],
+   "live": true
+  },
+  {
+   "key": "p7_rel",
+   "name": "Preset 7 released",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "p7_state",
+   "name": "Preset 7 state",
+   "options": [
+    "none",
+    "download",
+    "downloaded",
+    "not_installed",
+    "needs_giant",
+    "tables_missing",
+    "busy"
+   ],
+   "live": true
+  },
+  {
+   "key": "p7_act",
+   "name": "Preset 7 button",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "p7_pv",
+   "name": "Preset 7 preview",
+   "options": [
+    "none",
+    "play",
+    "stop",
+    "loading"
+   ],
+   "live": true
+  },
+  {
+   "key": "p7_pvbtn",
+   "name": "Preset 7 play",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "p8_vis",
+   "name": "Preset 8 shown",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "p8_icon",
+   "name": "Preset 8 icon",
+   "options": [
+    "none",
+    "giant",
+    "mixbus",
+    "duck",
+    "manager",
+    "generic",
+    "dj",
+    "hymn",
+    "multiband",
+    "ogre",
+    "mini"
+   ],
+   "live": true
+  },
+  {
+   "key": "p8_name",
+   "name": "Preset 8 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "p8_artist",
+   "name": "Preset 8 artist",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "p8_plugin",
+   "name": "Preset 8 plugin",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "p8_type",
+   "name": "Preset 8 type",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "p8_tabs",
+   "name": "Preset 8 tables",
+   "options": [
+    "none",
+    "t1",
+    "t2",
+    "t3"
+   ],
+   "live": true
+  },
+  {
+   "key": "p8_rel",
+   "name": "Preset 8 released",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "p8_state",
+   "name": "Preset 8 state",
+   "options": [
+    "none",
+    "download",
+    "downloaded",
+    "not_installed",
+    "needs_giant",
+    "tables_missing",
+    "busy"
+   ],
+   "live": true
+  },
+  {
+   "key": "p8_act",
+   "name": "Preset 8 button",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "p8_pv",
+   "name": "Preset 8 preview",
+   "options": [
+    "none",
+    "play",
+    "stop",
+    "loading"
+   ],
+   "live": true
+  },
+  {
+   "key": "p8_pvbtn",
+   "name": "Preset 8 play",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "ps_prev",
+   "name": "Presets page back",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "ps_next",
+   "name": "Presets page on",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "ps_prev_vis",
+   "name": "Page back shown",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "ps_next_vis",
+   "name": "Page on shown",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "ps_page",
+   "name": "Presets page",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "pick",
+   "name": "Picker shown",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "pick_title",
+   "name": "Picker title",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "pk1_state",
+   "name": "Pick 1 state",
+   "options": [
+    "hidden",
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "pk1_txt",
+   "name": "Pick 1 text",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "pk1_act",
+   "name": "Pick 1",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "pk2_state",
+   "name": "Pick 2 state",
+   "options": [
+    "hidden",
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "pk2_txt",
+   "name": "Pick 2 text",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "pk2_act",
+   "name": "Pick 2",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "pk3_state",
+   "name": "Pick 3 state",
+   "options": [
+    "hidden",
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "pk3_txt",
+   "name": "Pick 3 text",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "pk3_act",
+   "name": "Pick 3",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "pk4_state",
+   "name": "Pick 4 state",
+   "options": [
+    "hidden",
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "pk4_txt",
+   "name": "Pick 4 text",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "pk4_act",
+   "name": "Pick 4",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "pk5_state",
+   "name": "Pick 5 state",
+   "options": [
+    "hidden",
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "pk5_txt",
+   "name": "Pick 5 text",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "pk5_act",
+   "name": "Pick 5",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "pk6_state",
+   "name": "Pick 6 state",
+   "options": [
+    "hidden",
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "pk6_txt",
+   "name": "Pick 6 text",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "pk6_act",
+   "name": "Pick 6",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "pk7_state",
+   "name": "Pick 7 state",
+   "options": [
+    "hidden",
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "pk7_txt",
+   "name": "Pick 7 text",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "pk7_act",
+   "name": "Pick 7",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "pk8_state",
+   "name": "Pick 8 state",
+   "options": [
+    "hidden",
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "pk8_txt",
+   "name": "Pick 8 text",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "pk8_act",
+   "name": "Pick 8",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "pk9_state",
+   "name": "Pick 9 state",
+   "options": [
+    "hidden",
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "pk9_txt",
+   "name": "Pick 9 text",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "pk9_act",
+   "name": "Pick 9",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "pk10_state",
+   "name": "Pick 10 state",
+   "options": [
+    "hidden",
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "pk10_txt",
+   "name": "Pick 10 text",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "pk10_act",
+   "name": "Pick 10",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "pk11_state",
+   "name": "Pick 11 state",
+   "options": [
+    "hidden",
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "pk11_txt",
+   "name": "Pick 11 text",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "pk11_act",
+   "name": "Pick 11",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "pk12_state",
+   "name": "Pick 12 state",
+   "options": [
+    "hidden",
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "pk12_txt",
+   "name": "Pick 12 text",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "pk12_act",
+   "name": "Pick 12",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "pk13_state",
+   "name": "Pick 13 state",
+   "options": [
+    "hidden",
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "pk13_txt",
+   "name": "Pick 13 text",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "pk13_act",
+   "name": "Pick 13",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "pk14_state",
+   "name": "Pick 14 state",
+   "options": [
+    "hidden",
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "pk14_txt",
+   "name": "Pick 14 text",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "pk14_act",
+   "name": "Pick 14",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "pk15_state",
+   "name": "Pick 15 state",
+   "options": [
+    "hidden",
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "pk15_txt",
+   "name": "Pick 15 text",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "pk15_act",
+   "name": "Pick 15",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "pk16_state",
+   "name": "Pick 16 state",
+   "options": [
+    "hidden",
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "pk16_txt",
+   "name": "Pick 16 text",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "pk16_act",
+   "name": "Pick 16",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "pk17_state",
+   "name": "Pick 17 state",
+   "options": [
+    "hidden",
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "pk17_txt",
+   "name": "Pick 17 text",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "pk17_act",
+   "name": "Pick 17",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "pk18_state",
+   "name": "Pick 18 state",
+   "options": [
+    "hidden",
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "pk18_txt",
+   "name": "Pick 18 text",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "pk18_act",
+   "name": "Pick 18",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "pick_prev",
+   "name": "Picker back",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "pick_next",
+   "name": "Picker on",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "pick_close",
+   "name": "Picker close",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "pick_prev_vis",
+   "name": "Picker back shown",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "pick_next_vis",
+   "name": "Picker on shown",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "acc_state",
+   "name": "Account state",
+   "options": [
+    "out",
+    "pairing",
+    "confirm",
+    "in",
+    "up_pick",
+    "up_form",
+    "up_wav",
+    "up_trim"
+   ],
+   "live": true
+  },
+  {
+   "key": "acc_kind",
+   "name": "Account status kind",
+   "options": [
+    "ok",
+    "err"
+   ],
+   "live": true
+  },
+  {
+   "key": "acc_status",
+   "name": "Account status",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "acc_status_err",
+   "name": "Account error",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "qr",
+   "name": "Sign-in QR",
+   "options": [
+    "none",
+    "q00",
+    "q01",
+    "q02",
+    "q03",
+    "q04",
+    "q05",
+    "q06",
+    "q07",
+    "q08",
+    "q09",
+    "q10",
+    "q11",
+    "q12",
+    "q13",
+    "q14",
+    "q15",
+    "q16",
+    "q17",
+    "q18",
+    "q19",
+    "q20",
+    "q21",
+    "q22",
+    "q23",
+    "q24",
+    "q25",
+    "q26",
+    "q27",
+    "q28",
+    "q29",
+    "q30",
+    "q31",
+    "q32",
+    "q33",
+    "q34",
+    "q35",
+    "q36",
+    "q37",
+    "q38",
+    "q39",
+    "q40",
+    "q41",
+    "q42",
+    "q43",
+    "q44",
+    "q45",
+    "q46",
+    "q47",
+    "q48",
+    "q49",
+    "q50",
+    "q51",
+    "q52",
+    "q53",
+    "q54",
+    "q55",
+    "q56",
+    "q57",
+    "q58",
+    "q59",
+    "q60",
+    "q61",
+    "q62",
+    "q63",
+    "q64",
+    "q65",
+    "q66",
+    "q67",
+    "q68",
+    "q69",
+    "q70",
+    "q71",
+    "q72",
+    "q73",
+    "q74",
+    "q75",
+    "q76",
+    "q77",
+    "q78",
+    "q79",
+    "q80",
+    "q81",
+    "q82",
+    "q83",
+    "q84",
+    "q85",
+    "q86",
+    "q87",
+    "q88",
+    "q89",
+    "q90",
+    "q91",
+    "q92",
+    "q93",
+    "q94",
+    "q95",
+    "q96",
+    "q97",
+    "q98",
+    "q99"
+   ],
+   "live": true
+  },
+  {
+   "key": "acc_code",
+   "name": "Sign-in code",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "acc_link",
+   "name": "Sign-in where",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "acc_wait",
+   "name": "Sign-in waiting",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "acc_who",
+   "name": "Signed in as",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "acc_left",
+   "name": "Uploads left",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "acc_more",
+   "name": "More presets",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "acc_intro",
+   "name": "Sign-in note",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "acc_head",
+   "name": "My presets heading",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "acc_signin",
+   "name": "Sign in",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "acc_cancel",
+   "name": "Sign-in cancel",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "acc_yes",
+   "name": "It is me",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "acc_no",
+   "name": "Not me",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "acc_signout",
+   "name": "Sign out",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "acc_refresh",
+   "name": "Account refresh",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "m1_vis",
+   "name": "My preset 1 shown",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "m1_name",
+   "name": "My preset 1 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "m1_plugin",
+   "name": "My preset 1 plugin",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "m1_status",
+   "name": "My preset 1 status",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "m2_vis",
+   "name": "My preset 2 shown",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "m2_name",
+   "name": "My preset 2 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "m2_plugin",
+   "name": "My preset 2 plugin",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "m2_status",
+   "name": "My preset 2 status",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "m3_vis",
+   "name": "My preset 3 shown",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "m3_name",
+   "name": "My preset 3 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "m3_plugin",
+   "name": "My preset 3 plugin",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "m3_status",
+   "name": "My preset 3 status",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "m4_vis",
+   "name": "My preset 4 shown",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "m4_name",
+   "name": "My preset 4 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "m4_plugin",
+   "name": "My preset 4 plugin",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "m4_status",
+   "name": "My preset 4 status",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "m5_vis",
+   "name": "My preset 5 shown",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "m5_name",
+   "name": "My preset 5 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "m5_plugin",
+   "name": "My preset 5 plugin",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "m5_status",
+   "name": "My preset 5 status",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "m6_vis",
+   "name": "My preset 6 shown",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "m6_name",
+   "name": "My preset 6 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "m6_plugin",
+   "name": "My preset 6 plugin",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "m6_status",
+   "name": "My preset 6 status",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "up_open",
+   "name": "Upload a preset",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "up_back",
+   "name": "Upload back",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "up_cancel",
+   "name": "Upload cancel",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "up_prev",
+   "name": "Upload list back",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "up_next",
+   "name": "Upload list on",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "up_name",
+   "name": "Upload name",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "up_type",
+   "name": "Upload type",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "up_pv",
+   "name": "Upload preview",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "up_nopv",
+   "name": "Upload no preview",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "up_agree",
+   "name": "Upload agree",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "up_st_m1",
+   "name": "Start -1 s",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "up_st_m01",
+   "name": "Start -0.1 s",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "up_st_p01",
+   "name": "Start +0.1 s",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "up_st_p1",
+   "name": "Start +1 s",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "up_play",
+   "name": "Preview play",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "up_use",
+   "name": "Use preview",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "up_send",
+   "name": "Upload",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "up_title",
+   "name": "Upload title",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "up_file",
+   "name": "Upload file",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "up_name_txt",
+   "name": "Upload name text",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "up_type_txt",
+   "name": "Upload type text",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "up_tabs_txt",
+   "name": "Upload tables",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "up_pv_txt",
+   "name": "Upload preview text",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "up_wav_txt",
+   "name": "Preview file",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "up_start_txt",
+   "name": "Preview start",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "up_page_txt",
+   "name": "Upload page",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "kb_text",
+   "name": "Typed text",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "up_hastype",
+   "name": "Upload has type",
+   "options": [
+    "hidden",
+    "no",
+    "yes"
+   ],
+   "live": true
+  },
+  {
+   "key": "up_agree_st",
+   "name": "Upload agreed",
+   "options": [
+    "hidden",
+    "no",
+    "yes"
+   ],
+   "live": true
+  },
+  {
+   "key": "up_can",
+   "name": "Upload ready",
+   "options": [
+    "hidden",
+    "no",
+    "yes"
+   ],
+   "live": true
+  },
+  {
+   "key": "up_playing",
+   "name": "Preview playing",
+   "options": [
+    "hidden",
+    "no",
+    "yes"
+   ],
+   "live": true
+  },
+  {
+   "key": "up_prev_vis",
+   "name": "Upload back shown",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "up_next_vis",
+   "name": "Upload on shown",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "kb",
+   "name": "Keyboard shown",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "kb_shift",
+   "name": "Keyboard case",
+   "options": [
+    "hidden",
+    "lower",
+    "upper"
+   ],
+   "live": true
+  },
+  {
+   "key": "u1_vis",
+   "name": "Upload row 1 shown",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "u1_txt",
+   "name": "Upload row 1",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "u1_act",
+   "name": "Upload row 1 tap",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "u2_vis",
+   "name": "Upload row 2 shown",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "u2_txt",
+   "name": "Upload row 2",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "u2_act",
+   "name": "Upload row 2 tap",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "u3_vis",
+   "name": "Upload row 3 shown",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "u3_txt",
+   "name": "Upload row 3",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "u3_act",
+   "name": "Upload row 3 tap",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "u4_vis",
+   "name": "Upload row 4 shown",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "u4_txt",
+   "name": "Upload row 4",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "u4_act",
+   "name": "Upload row 4 tap",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "u5_vis",
+   "name": "Upload row 5 shown",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "u5_txt",
+   "name": "Upload row 5",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "u5_act",
+   "name": "Upload row 5 tap",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "u6_vis",
+   "name": "Upload row 6 shown",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "u6_txt",
+   "name": "Upload row 6",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "u6_act",
+   "name": "Upload row 6 tap",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "u7_vis",
+   "name": "Upload row 7 shown",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "u7_txt",
+   "name": "Upload row 7",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "u7_act",
+   "name": "Upload row 7 tap",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "u8_vis",
+   "name": "Upload row 8 shown",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "u8_txt",
+   "name": "Upload row 8",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "u8_act",
+   "name": "Upload row 8 tap",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "kb_A",
+   "name": "Key A",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "kb_B",
+   "name": "Key B",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "kb_C",
+   "name": "Key C",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "kb_D",
+   "name": "Key D",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "kb_E",
+   "name": "Key E",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "kb_F",
+   "name": "Key F",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "kb_G",
+   "name": "Key G",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "kb_H",
+   "name": "Key H",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "kb_I",
+   "name": "Key I",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "kb_J",
+   "name": "Key J",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "kb_K",
+   "name": "Key K",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "kb_L",
+   "name": "Key L",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "kb_M",
+   "name": "Key M",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "kb_N",
+   "name": "Key N",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "kb_O",
+   "name": "Key O",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "kb_P",
+   "name": "Key P",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "kb_Q",
+   "name": "Key Q",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "kb_R",
+   "name": "Key R",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "kb_S",
+   "name": "Key S",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "kb_T",
+   "name": "Key T",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "kb_U",
+   "name": "Key U",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "kb_V",
+   "name": "Key V",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "kb_W",
+   "name": "Key W",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "kb_X",
+   "name": "Key X",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "kb_Y",
+   "name": "Key Y",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "kb_Z",
+   "name": "Key Z",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "kb_0",
+   "name": "Key 0",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "kb_1",
+   "name": "Key 1",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "kb_2",
+   "name": "Key 2",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "kb_3",
+   "name": "Key 3",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "kb_4",
+   "name": "Key 4",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "kb_5",
+   "name": "Key 5",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "kb_6",
+   "name": "Key 6",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "kb_7",
+   "name": "Key 7",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "kb_8",
+   "name": "Key 8",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "kb_9",
+   "name": "Key 9",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "kb_space",
+   "name": "Key space",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "kb_sh",
+   "name": "Key shift",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "kb_back",
+   "name": "Key back",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "kb_clear",
+   "name": "Key clear",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "kb_done",
+   "name": "Key done",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "kb_cancel",
+   "name": "Key cancel",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "up_st_m5",
+   "name": "Start -5 s",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "up_st_p5",
+   "name": "Start +5 s",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "up_en_m01",
+   "name": "End -0.1 s",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "up_en_m1",
+   "name": "End -1 s",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "up_en_m5",
+   "name": "End -5 s",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "up_en_p01",
+   "name": "End +0.1 s",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "up_en_p1",
+   "name": "End +1 s",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "up_en_p5",
+   "name": "End +5 s",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "up_stop",
+   "name": "Preview stop",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "up_trim_cancel",
+   "name": "Trim cancel",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "up_end_txt",
+   "name": "Preview end",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "up_len_txt",
+   "name": "Preview length",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "loc_pv_btn",
+   "name": "Previews location",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "loc_ps_btn",
+   "name": "Presets location",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "loc_pl_btn",
+   "name": "Plugins location",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "loc_pv_txt",
+   "name": "Previews folder",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "loc_ps_txt",
+   "name": "Presets folder",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "loc_pl_txt",
+   "name": "Plugins folder",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "wt_reload",
+   "name": "Tables reload",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "wt_write",
+   "name": "Tables write",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "wt_up",
+   "name": "Table up",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "wt_down",
+   "name": "Table down",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "wt_to1",
+   "name": "Table to USER 1",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "wt_to2",
+   "name": "Table to USER 2",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "wt_to3",
+   "name": "Table to USER 3",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "wt_del",
+   "name": "Table delete",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "wt_c_ok",
+   "name": "Delete OK",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "wt_c_cancel",
+   "name": "Delete cancel",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "wt_status",
+   "name": "Tables status",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "wt_status_err",
+   "name": "Tables error",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "wt_head1",
+   "name": "USER 1 heading",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "wt_head2",
+   "name": "USER 2 heading",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "wt_head3",
+   "name": "USER 3 heading",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "wt_sel_txt",
+   "name": "Selected table",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "wt_c1",
+   "name": "Delete line 1",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "wt_c2",
+   "name": "Delete line 2",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "wt_c3",
+   "name": "Delete line 3",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "wt_kind",
+   "name": "Tables status kind",
+   "options": [
+    "ok",
+    "err"
+   ],
+   "live": true
+  },
+  {
+   "key": "wt_confirm",
+   "name": "Delete dialog",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "wt_can_up",
+   "name": "Table up shown",
+   "options": [
+    "hidden",
+    "no",
+    "yes"
+   ],
+   "live": true
+  },
+  {
+   "key": "wt_can_dn",
+   "name": "Table down shown",
+   "options": [
+    "hidden",
+    "no",
+    "yes"
+   ],
+   "live": true
+  },
+  {
+   "key": "wt_can_1",
+   "name": "Table to 1 shown",
+   "options": [
+    "hidden",
+    "no",
+    "yes"
+   ],
+   "live": true
+  },
+  {
+   "key": "wt_can_2",
+   "name": "Table to 2 shown",
+   "options": [
+    "hidden",
+    "no",
+    "yes"
+   ],
+   "live": true
+  },
+  {
+   "key": "wt_can_3",
+   "name": "Table to 3 shown",
+   "options": [
+    "hidden",
+    "no",
+    "yes"
+   ],
+   "live": true
+  },
+  {
+   "key": "wt_can_del",
+   "name": "Table delete shown",
+   "options": [
+    "hidden",
+    "no",
+    "yes"
+   ],
+   "live": true
+  },
+  {
+   "key": "wt_can_write",
+   "name": "Table write shown",
+   "options": [
+    "hidden",
+    "no",
+    "yes"
+   ],
+   "live": true
+  },
+  {
+   "key": "w101_st",
+   "name": "USER 1-1 state",
+   "options": [
+    "hidden",
+    "empty",
+    "used",
+    "sel"
+   ],
+   "live": true
+  },
+  {
+   "key": "w101_txt",
+   "name": "USER 1-1 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "w101_act",
+   "name": "USER 1-1 tap",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "w102_st",
+   "name": "USER 1-2 state",
+   "options": [
+    "hidden",
+    "empty",
+    "used",
+    "sel"
+   ],
+   "live": true
+  },
+  {
+   "key": "w102_txt",
+   "name": "USER 1-2 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "w102_act",
+   "name": "USER 1-2 tap",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "w103_st",
+   "name": "USER 1-3 state",
+   "options": [
+    "hidden",
+    "empty",
+    "used",
+    "sel"
+   ],
+   "live": true
+  },
+  {
+   "key": "w103_txt",
+   "name": "USER 1-3 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "w103_act",
+   "name": "USER 1-3 tap",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "w104_st",
+   "name": "USER 1-4 state",
+   "options": [
+    "hidden",
+    "empty",
+    "used",
+    "sel"
+   ],
+   "live": true
+  },
+  {
+   "key": "w104_txt",
+   "name": "USER 1-4 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "w104_act",
+   "name": "USER 1-4 tap",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "w105_st",
+   "name": "USER 1-5 state",
+   "options": [
+    "hidden",
+    "empty",
+    "used",
+    "sel"
+   ],
+   "live": true
+  },
+  {
+   "key": "w105_txt",
+   "name": "USER 1-5 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "w105_act",
+   "name": "USER 1-5 tap",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "w106_st",
+   "name": "USER 1-6 state",
+   "options": [
+    "hidden",
+    "empty",
+    "used",
+    "sel"
+   ],
+   "live": true
+  },
+  {
+   "key": "w106_txt",
+   "name": "USER 1-6 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "w106_act",
+   "name": "USER 1-6 tap",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "w107_st",
+   "name": "USER 1-7 state",
+   "options": [
+    "hidden",
+    "empty",
+    "used",
+    "sel"
+   ],
+   "live": true
+  },
+  {
+   "key": "w107_txt",
+   "name": "USER 1-7 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "w107_act",
+   "name": "USER 1-7 tap",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "w108_st",
+   "name": "USER 1-8 state",
+   "options": [
+    "hidden",
+    "empty",
+    "used",
+    "sel"
+   ],
+   "live": true
+  },
+  {
+   "key": "w108_txt",
+   "name": "USER 1-8 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "w108_act",
+   "name": "USER 1-8 tap",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "w109_st",
+   "name": "USER 1-9 state",
+   "options": [
+    "hidden",
+    "empty",
+    "used",
+    "sel"
+   ],
+   "live": true
+  },
+  {
+   "key": "w109_txt",
+   "name": "USER 1-9 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "w109_act",
+   "name": "USER 1-9 tap",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "w110_st",
+   "name": "USER 1-10 state",
+   "options": [
+    "hidden",
+    "empty",
+    "used",
+    "sel"
+   ],
+   "live": true
+  },
+  {
+   "key": "w110_txt",
+   "name": "USER 1-10 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "w110_act",
+   "name": "USER 1-10 tap",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "w201_st",
+   "name": "USER 2-1 state",
+   "options": [
+    "hidden",
+    "empty",
+    "used",
+    "sel"
+   ],
+   "live": true
+  },
+  {
+   "key": "w201_txt",
+   "name": "USER 2-1 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "w201_act",
+   "name": "USER 2-1 tap",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "w202_st",
+   "name": "USER 2-2 state",
+   "options": [
+    "hidden",
+    "empty",
+    "used",
+    "sel"
+   ],
+   "live": true
+  },
+  {
+   "key": "w202_txt",
+   "name": "USER 2-2 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "w202_act",
+   "name": "USER 2-2 tap",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "w203_st",
+   "name": "USER 2-3 state",
+   "options": [
+    "hidden",
+    "empty",
+    "used",
+    "sel"
+   ],
+   "live": true
+  },
+  {
+   "key": "w203_txt",
+   "name": "USER 2-3 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "w203_act",
+   "name": "USER 2-3 tap",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "w204_st",
+   "name": "USER 2-4 state",
+   "options": [
+    "hidden",
+    "empty",
+    "used",
+    "sel"
+   ],
+   "live": true
+  },
+  {
+   "key": "w204_txt",
+   "name": "USER 2-4 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "w204_act",
+   "name": "USER 2-4 tap",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "w205_st",
+   "name": "USER 2-5 state",
+   "options": [
+    "hidden",
+    "empty",
+    "used",
+    "sel"
+   ],
+   "live": true
+  },
+  {
+   "key": "w205_txt",
+   "name": "USER 2-5 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "w205_act",
+   "name": "USER 2-5 tap",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "w206_st",
+   "name": "USER 2-6 state",
+   "options": [
+    "hidden",
+    "empty",
+    "used",
+    "sel"
+   ],
+   "live": true
+  },
+  {
+   "key": "w206_txt",
+   "name": "USER 2-6 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "w206_act",
+   "name": "USER 2-6 tap",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "w207_st",
+   "name": "USER 2-7 state",
+   "options": [
+    "hidden",
+    "empty",
+    "used",
+    "sel"
+   ],
+   "live": true
+  },
+  {
+   "key": "w207_txt",
+   "name": "USER 2-7 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "w207_act",
+   "name": "USER 2-7 tap",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "w208_st",
+   "name": "USER 2-8 state",
+   "options": [
+    "hidden",
+    "empty",
+    "used",
+    "sel"
+   ],
+   "live": true
+  },
+  {
+   "key": "w208_txt",
+   "name": "USER 2-8 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "w208_act",
+   "name": "USER 2-8 tap",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "w209_st",
+   "name": "USER 2-9 state",
+   "options": [
+    "hidden",
+    "empty",
+    "used",
+    "sel"
+   ],
+   "live": true
+  },
+  {
+   "key": "w209_txt",
+   "name": "USER 2-9 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "w209_act",
+   "name": "USER 2-9 tap",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "w210_st",
+   "name": "USER 2-10 state",
+   "options": [
+    "hidden",
+    "empty",
+    "used",
+    "sel"
+   ],
+   "live": true
+  },
+  {
+   "key": "w210_txt",
+   "name": "USER 2-10 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "w210_act",
+   "name": "USER 2-10 tap",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "w301_st",
+   "name": "USER 3-1 state",
+   "options": [
+    "hidden",
+    "empty",
+    "used",
+    "sel"
+   ],
+   "live": true
+  },
+  {
+   "key": "w301_txt",
+   "name": "USER 3-1 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "w301_act",
+   "name": "USER 3-1 tap",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "w302_st",
+   "name": "USER 3-2 state",
+   "options": [
+    "hidden",
+    "empty",
+    "used",
+    "sel"
+   ],
+   "live": true
+  },
+  {
+   "key": "w302_txt",
+   "name": "USER 3-2 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "w302_act",
+   "name": "USER 3-2 tap",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "w303_st",
+   "name": "USER 3-3 state",
+   "options": [
+    "hidden",
+    "empty",
+    "used",
+    "sel"
+   ],
+   "live": true
+  },
+  {
+   "key": "w303_txt",
+   "name": "USER 3-3 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "w303_act",
+   "name": "USER 3-3 tap",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "w304_st",
+   "name": "USER 3-4 state",
+   "options": [
+    "hidden",
+    "empty",
+    "used",
+    "sel"
+   ],
+   "live": true
+  },
+  {
+   "key": "w304_txt",
+   "name": "USER 3-4 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "w304_act",
+   "name": "USER 3-4 tap",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "w305_st",
+   "name": "USER 3-5 state",
+   "options": [
+    "hidden",
+    "empty",
+    "used",
+    "sel"
+   ],
+   "live": true
+  },
+  {
+   "key": "w305_txt",
+   "name": "USER 3-5 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "w305_act",
+   "name": "USER 3-5 tap",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "w306_st",
+   "name": "USER 3-6 state",
+   "options": [
+    "hidden",
+    "empty",
+    "used",
+    "sel"
+   ],
+   "live": true
+  },
+  {
+   "key": "w306_txt",
+   "name": "USER 3-6 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "w306_act",
+   "name": "USER 3-6 tap",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "w307_st",
+   "name": "USER 3-7 state",
+   "options": [
+    "hidden",
+    "empty",
+    "used",
+    "sel"
+   ],
+   "live": true
+  },
+  {
+   "key": "w307_txt",
+   "name": "USER 3-7 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "w307_act",
+   "name": "USER 3-7 tap",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "w308_st",
+   "name": "USER 3-8 state",
+   "options": [
+    "hidden",
+    "empty",
+    "used",
+    "sel"
+   ],
+   "live": true
+  },
+  {
+   "key": "w308_txt",
+   "name": "USER 3-8 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "w308_act",
+   "name": "USER 3-8 tap",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "w309_st",
+   "name": "USER 3-9 state",
+   "options": [
+    "hidden",
+    "empty",
+    "used",
+    "sel"
+   ],
+   "live": true
+  },
+  {
+   "key": "w309_txt",
+   "name": "USER 3-9 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "w309_act",
+   "name": "USER 3-9 tap",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "w310_st",
+   "name": "USER 3-10 state",
+   "options": [
+    "hidden",
+    "empty",
+    "used",
+    "sel"
+   ],
+   "live": true
+  },
+  {
+   "key": "w310_txt",
+   "name": "USER 3-10 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "w310_act",
+   "name": "USER 3-10 tap",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "beta",
+   "name": "Beta versions",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "beta_st",
+   "name": "Beta versions on",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "r1_rm",
+   "name": "Row 1 remove",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "r1_rm_st",
+   "name": "Row 1 remove queued",
+   "options": [
+    "hidden",
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "r2_rm",
+   "name": "Row 2 remove",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "r2_rm_st",
+   "name": "Row 2 remove queued",
+   "options": [
+    "hidden",
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "r3_rm",
+   "name": "Row 3 remove",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "r3_rm_st",
+   "name": "Row 3 remove queued",
+   "options": [
+    "hidden",
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "r4_rm",
+   "name": "Row 4 remove",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "r4_rm_st",
+   "name": "Row 4 remove queued",
+   "options": [
+    "hidden",
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "r5_rm",
+   "name": "Row 5 remove",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "r5_rm_st",
+   "name": "Row 5 remove queued",
+   "options": [
+    "hidden",
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "r6_rm",
+   "name": "Row 6 remove",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "r6_rm_st",
+   "name": "Row 6 remove queued",
+   "options": [
+    "hidden",
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "ps_refresh_fl",
+   "name": "ps_refresh lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "ps_prev_fl",
+   "name": "ps_prev lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "ps_next_fl",
+   "name": "ps_next lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "pick_prev_fl",
+   "name": "pick_prev lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "pick_next_fl",
+   "name": "pick_next lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "pick_close_fl",
+   "name": "pick_close lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "confirm_ok_fl",
+   "name": "confirm_ok lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "confirm_cancel_fl",
+   "name": "confirm_cancel lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "acc_signin_fl",
+   "name": "acc_signin lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "acc_cancel_fl",
+   "name": "acc_cancel lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "acc_yes_fl",
+   "name": "acc_yes lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "acc_no_fl",
+   "name": "acc_no lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "acc_refresh_fl",
+   "name": "acc_refresh lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "acc_signout_fl",
+   "name": "acc_signout lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "up_open_fl",
+   "name": "up_open lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "up_back_fl",
+   "name": "up_back lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "up_nopv_fl",
+   "name": "up_nopv lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "up_prev_fl",
+   "name": "up_prev lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "up_next_fl",
+   "name": "up_next lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "up_cancel_fl",
+   "name": "up_cancel lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "up_send_fl",
+   "name": "up_send lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "up_st_m01_fl",
+   "name": "up_st_m01 lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "up_st_p01_fl",
+   "name": "up_st_p01 lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "up_st_m1_fl",
+   "name": "up_st_m1 lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "up_st_p1_fl",
+   "name": "up_st_p1 lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "up_st_m5_fl",
+   "name": "up_st_m5 lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "up_st_p5_fl",
+   "name": "up_st_p5 lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "up_en_m01_fl",
+   "name": "up_en_m01 lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "up_en_p01_fl",
+   "name": "up_en_p01 lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "up_en_m1_fl",
+   "name": "up_en_m1 lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "up_en_p1_fl",
+   "name": "up_en_p1 lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "up_en_m5_fl",
+   "name": "up_en_m5 lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "up_en_p5_fl",
+   "name": "up_en_p5 lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "up_play_fl",
+   "name": "up_play lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "up_stop_fl",
+   "name": "up_stop lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "up_use_fl",
+   "name": "up_use lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "up_trim_cancel_fl",
+   "name": "up_trim_cancel lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "wt_reload_fl",
+   "name": "wt_reload lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "wt_write_fl",
+   "name": "wt_write lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "wt_up_fl",
+   "name": "wt_up lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "wt_down_fl",
+   "name": "wt_down lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "wt_to1_fl",
+   "name": "wt_to1 lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "wt_to2_fl",
+   "name": "wt_to2 lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "wt_to3_fl",
+   "name": "wt_to3 lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "wt_del_fl",
+   "name": "wt_del lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "wt_c_ok_fl",
+   "name": "wt_c_ok lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "wt_c_cancel_fl",
+   "name": "wt_c_cancel lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "kb_A_fl",
+   "name": "kb_A lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "kb_B_fl",
+   "name": "kb_B lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "kb_C_fl",
+   "name": "kb_C lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "kb_D_fl",
+   "name": "kb_D lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "kb_E_fl",
+   "name": "kb_E lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "kb_F_fl",
+   "name": "kb_F lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "kb_G_fl",
+   "name": "kb_G lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "kb_H_fl",
+   "name": "kb_H lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "kb_I_fl",
+   "name": "kb_I lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "kb_J_fl",
+   "name": "kb_J lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "kb_K_fl",
+   "name": "kb_K lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "kb_L_fl",
+   "name": "kb_L lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "kb_M_fl",
+   "name": "kb_M lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "kb_N_fl",
+   "name": "kb_N lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "kb_O_fl",
+   "name": "kb_O lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "kb_P_fl",
+   "name": "kb_P lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "kb_Q_fl",
+   "name": "kb_Q lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "kb_R_fl",
+   "name": "kb_R lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "kb_S_fl",
+   "name": "kb_S lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "kb_T_fl",
+   "name": "kb_T lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "kb_U_fl",
+   "name": "kb_U lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "kb_V_fl",
+   "name": "kb_V lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "kb_W_fl",
+   "name": "kb_W lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "kb_X_fl",
+   "name": "kb_X lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "kb_Y_fl",
+   "name": "kb_Y lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "kb_Z_fl",
+   "name": "kb_Z lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "kb_0_fl",
+   "name": "kb_0 lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "kb_1_fl",
+   "name": "kb_1 lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "kb_2_fl",
+   "name": "kb_2 lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "kb_3_fl",
+   "name": "kb_3 lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "kb_4_fl",
+   "name": "kb_4 lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "kb_5_fl",
+   "name": "kb_5 lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "kb_6_fl",
+   "name": "kb_6 lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "kb_7_fl",
+   "name": "kb_7 lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "kb_8_fl",
+   "name": "kb_8 lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "kb_9_fl",
+   "name": "kb_9 lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "kb_space_fl",
+   "name": "kb_space lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "kb_sh_fl",
+   "name": "kb_sh lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "kb_back_fl",
+   "name": "kb_back lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "kb_clear_fl",
+   "name": "kb_clear lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "kb_done_fl",
+   "name": "kb_done lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "kb_cancel_fl",
+   "name": "kb_cancel lit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "r1_d3a",
+   "name": "Row 1 text 3a",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r1_d3b",
+   "name": "Row 1 text 3b",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r1_d3c",
+   "name": "Row 1 text 3c",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r2_d3a",
+   "name": "Row 2 text 3a",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r2_d3b",
+   "name": "Row 2 text 3b",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r2_d3c",
+   "name": "Row 2 text 3c",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r3_d3a",
+   "name": "Row 3 text 3a",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r3_d3b",
+   "name": "Row 3 text 3b",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r3_d3c",
+   "name": "Row 3 text 3c",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r4_d3a",
+   "name": "Row 4 text 3a",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r4_d3b",
+   "name": "Row 4 text 3b",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r4_d3c",
+   "name": "Row 4 text 3c",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r5_d3a",
+   "name": "Row 5 text 3a",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r5_d3b",
+   "name": "Row 5 text 3b",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r5_d3c",
+   "name": "Row 5 text 3c",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r6_d3a",
+   "name": "Row 6 text 3a",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r6_d3b",
+   "name": "Row 6 text 3b",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r6_d3c",
+   "name": "Row 6 text 3c",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "dskin_btn",
+   "name": "Default plugin skin",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "dskin_txt",
+   "name": "Default plugin skin name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "dskin_msg",
+   "name": "Default plugin skin result",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r7_vis",
+   "name": "Row 7 shown",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "r7_icon",
+   "name": "Row 7 icon",
+   "options": [
+    "none",
+    "giant",
+    "mixbus",
+    "duck",
+    "manager",
+    "generic",
+    "dj",
+    "hymn",
+    "multiband",
+    "ogre",
+    "mini"
+   ],
+   "live": true
+  },
+  {
+   "key": "r7_name",
+   "name": "Row 7 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r7_desc1",
+   "name": "Row 7 text 1",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r7_desc2",
+   "name": "Row 7 text 2",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r7_type",
+   "name": "Row 7 type",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r7_ver",
+   "name": "Row 7 version",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r7_state",
+   "name": "Row 7 state",
+   "options": [
+    "none",
+    "install",
+    "update",
+    "installed",
+    "q_install",
+    "q_update",
+    "unavailable"
+   ],
+   "live": true
+  },
+  {
+   "key": "r7_act",
+   "name": "Row 7 button",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "r7_rm",
+   "name": "Row 7 remove",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "r7_rm_st",
+   "name": "Row 7 remove queued",
+   "options": [
+    "hidden",
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "r7_d3a",
+   "name": "Row 7 text 3a",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r7_d3b",
+   "name": "Row 7 text 3b",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r7_d3c",
+   "name": "Row 7 text 3c",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r8_vis",
+   "name": "Row 8 shown",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "r8_icon",
+   "name": "Row 8 icon",
+   "options": [
+    "none",
+    "giant",
+    "mixbus",
+    "duck",
+    "manager",
+    "generic",
+    "dj",
+    "hymn",
+    "multiband",
+    "ogre",
+    "mini"
+   ],
+   "live": true
+  },
+  {
+   "key": "r8_name",
+   "name": "Row 8 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r8_desc1",
+   "name": "Row 8 text 1",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r8_desc2",
+   "name": "Row 8 text 2",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r8_type",
+   "name": "Row 8 type",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r8_ver",
+   "name": "Row 8 version",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r8_state",
+   "name": "Row 8 state",
+   "options": [
+    "none",
+    "install",
+    "update",
+    "installed",
+    "q_install",
+    "q_update",
+    "unavailable"
+   ],
+   "live": true
+  },
+  {
+   "key": "r8_act",
+   "name": "Row 8 button",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "r8_rm",
+   "name": "Row 8 remove",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "r8_rm_st",
+   "name": "Row 8 remove queued",
+   "options": [
+    "hidden",
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "r8_d3a",
+   "name": "Row 8 text 3a",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r8_d3b",
+   "name": "Row 8 text 3b",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r8_d3c",
+   "name": "Row 8 text 3c",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r9_vis",
+   "name": "Row 9 shown",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "r9_icon",
+   "name": "Row 9 icon",
+   "options": [
+    "none",
+    "giant",
+    "mixbus",
+    "duck",
+    "manager",
+    "generic",
+    "dj",
+    "hymn",
+    "multiband",
+    "ogre",
+    "mini"
+   ],
+   "live": true
+  },
+  {
+   "key": "r9_name",
+   "name": "Row 9 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r9_desc1",
+   "name": "Row 9 text 1",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r9_desc2",
+   "name": "Row 9 text 2",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r9_type",
+   "name": "Row 9 type",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r9_ver",
+   "name": "Row 9 version",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r9_state",
+   "name": "Row 9 state",
+   "options": [
+    "none",
+    "install",
+    "update",
+    "installed",
+    "q_install",
+    "q_update",
+    "unavailable"
+   ],
+   "live": true
+  },
+  {
+   "key": "r9_act",
+   "name": "Row 9 button",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "r9_rm",
+   "name": "Row 9 remove",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "r9_rm_st",
+   "name": "Row 9 remove queued",
+   "options": [
+    "hidden",
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "r9_d3a",
+   "name": "Row 9 text 3a",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r9_d3b",
+   "name": "Row 9 text 3b",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r9_d3c",
+   "name": "Row 9 text 3c",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  }
+ ]
+}

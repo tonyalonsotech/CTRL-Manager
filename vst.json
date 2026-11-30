@@ -1,0 +1,35 @@
+{
+  "name": "CTRL Manager",
+  "vendor": "CTRL",
+  "uid": "CtRm",
+  "version": 1500,
+  "so": "ctrl_manager.so",
+  "params": "params.json",
+  "layout": "layout.conf",
+  "targets": [
+    "armv7",
+    "aarch64"
+  ],
+  "defines": {
+    "HAS_DISPLAY_REV": 1,
+    "DISPLAY_REV_THREAD": 1,
+    "PARAM_TEXT_MAX": 128,
+    "WRAP_TRACE": 1
+  },
+  "build": {
+    "root": ".",
+    "sources": [
+      "src/manager.c"
+    ],
+    "cflags": [
+      "-Isrc"
+    ],
+    "libs": [
+      "-lpthread",
+      "-ldl",
+      "-lm"
+    ]
+  },
+  "art": "html",
+  "skin_post": "tools/skin_post.py"
+}
