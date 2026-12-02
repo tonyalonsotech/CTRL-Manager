@@ -54,7 +54,7 @@ typedef struct {
 
 #define SITE_URL "https://tonyalonso.tech/"   /* the website; "CTRL Manager Data/site.txt" or CTRLM_SITE points elsewhere (testing) */
 #define WORK_DIR "/tmp/ctrl-manager"
-#define ROWS 9           /* rows on the PLUGINS page (tools/gen_params.py ROWS; 1.2.8: 7; 1.3.8: 8, for CTRL Ogre; 1.4.1: 9, CTRL Mini) */
+#define ROWS 10          /* rows on the PLUGINS page (tools/gen_params.py ROWS; 1.2.8: 7; 1.3.8: 8, for CTRL Ogre; 1.4.1: 9, CTRL Mini; 1.5.2: 10, CTRL Ultra) */
 #define CONFIRM_LINES 6  /* item lines in the APPLY dialog (tools/gen_layout.py) */
 #define PROG_FRAMES 21   /* the progress bar's pictures (tools/gen_layout.py) */
 #define PATHN 1024
@@ -83,6 +83,8 @@ static const known_t KNOWN[] = {
      "ogre", 0},   /* (1.3.8; 1.3.9: the user's text, shortened to fit) */
     {"CTRL Mini", "CTRL-Mini", "A compact wavetable synth with a sub, noise, per-voice filters, FX and deep modulation", "Instrument",
      "mini", 0},   /* (1.4.1, the user) */
+    {"CTRL Ultra", "CTRL-Ultra", "A warm virtual analog synth with two oscillators, digital waves, a sub, a filter, FX and a patch bay",
+     "Instrument", "ultra", 0},   /* (1.5.2, the user) */
     {"CTRL Manager", "CTRL-Manager", "Install CTRL plugins, presets and wavetables", "Utility", "manager", 1},
 };
 #define NKNOWN ((int)(sizeof KNOWN / sizeof KNOWN[0]))
@@ -93,6 +95,18 @@ static int known_instrument(const char *name)
 {
     for (int i = 0; i < NKNOWN; i++) if (!strcmp(KNOWN[i].name, name)) return !strcmp(KNOWN[i].type, "Instrument");
     return 0;
+}
+
+/* (1.5.2: ten rows, "r10_" too) a PLUGINS row's key "r<n>_<field>", n 1..ROWS: the row's index (0-based), *field after the '_';
+ * -1 if key is not one */
+static int row_key(const char *key, const char **field)
+{
+    if (key[0] != 'r' || !isdigit((unsigned char)key[1])) return -1;
+    int n = 0, i = 1;
+    while (isdigit((unsigned char)key[i]) && i < 4) n = n * 10 + (key[i++] - '0');
+    if (key[i] != '_' || n < 1 || n > ROWS) return -1;
+    *field = key + i + 1;
+    return n - 1;
 }
 
 typedef struct { int a, b, c; } ver_t;
@@ -1210,6 +1224,7 @@ static void mgr_set_param(void *inst, const char *key, const char *val) {
     mgr_t *m = inst;
     if (!m || !key || !val) return;
     int press = atof(val) >= 0.5;
+    const char *rk = NULL;   /* (a row key's field: row_key()) */
     /* The filter fields (1.0.6): MPC's buttons are toggles, and when one is out of step with the plugin a tap arrives as "off"
      * (ARTIST and TYPE stopped responding after a choice; device, 1.0.5). For these three a lone "off" is a tap too: not the
      * echo of an "on" in the last 400 ms, nor a project restoring values in the first 3 s. One tap acts once (300 ms). */
@@ -1286,16 +1301,16 @@ static void mgr_set_param(void *inst, const char *key, const char *val) {
         bump(m);
     } else if (!strcmp(key, "apply")) {
         if (count_queued(m)) open_confirm(m);
-    } else if (key[0] == 'r' && isdigit((unsigned char)key[1]) && !strcmp(key + 2, "_act")) {
-        int r = key[1] - '1';
+    } else if (row_key(key, &rk) >= 0 && !strcmp(rk, "act")) {
+        int r = row_key(key, &rk);
         if (r >= 0 && r < m->nrows) {
             pstate_t *p = &m->p[m->rows[r]];
             if (p->queued) p->queued = 0;
             else if (has_update(p) || can_install(p)) p->queued = 1, p->remove = 0;   /* (an update instead of a removal) */
             bump(m);
         }
-    } else if (key[0] == 'r' && isdigit((unsigned char)key[1]) && !strcmp(key + 2, "_rm")) {   /* (1.1.9) REMOVE: tap again to undo */
-        int r = key[1] - '1';
+    } else if (row_key(key, &rk) >= 0 && !strcmp(rk, "rm")) {   /* (1.1.9) REMOVE: tap again to undo */
+        int r = row_key(key, &rk);
         if (r >= 0 && r < m->nrows && m->p[m->rows[r]].inst[0] && !KNOWN[m->rows[r]].self) {
             pstate_t *p = &m->p[m->rows[r]];
             p->remove = !p->remove;
@@ -1358,7 +1373,7 @@ static int row_state(const mgr_t *m, int r) {   /* rN_state option index (tools/
 }
 
 static int icon_index(const char *icon) {   /* rN_icon options (tools/gen_params.py ICONS) */
-    static const char *ICONS[] = {"none", "giant", "mixbus", "duck", "manager", "generic", "dj", "hymn", "multiband", "ogre", "mini"};   /* ("dj": 1.2.5; 1.2.8; "ogre": 1.3.8; "mini": 1.4.1) */
+    static const char *ICONS[] = {"none", "giant", "mixbus", "duck", "manager", "generic", "dj", "hymn", "multiband", "ogre", "mini", "ultra"};   /* ("dj": 1.2.5; 1.2.8; "ogre": 1.3.8; "mini": 1.4.1; "ultra": 1.5.2) */
     for (int i = 1; i < (int)(sizeof ICONS / sizeof ICONS[0]); i++) if (!strcmp(icon, ICONS[i])) return i;
     return 5;
 }
@@ -1367,6 +1382,7 @@ static int mgr_get_param(void *inst, const char *key, char *b, int n) {
     mgr_t *m = inst;
     if (!m || !key || !b || n < 2) return 0;
     int ok = 1;
+    const char *rk = NULL;
     pthread_mutex_lock(&m->mu);
     int idle = !m->busy && !m->job && !m->confirm;
     if (!strcmp(key, "display_rev")) {
@@ -1397,9 +1413,9 @@ static int mgr_get_param(void *inst, const char *key, char *b, int n) {
     else if (!strcmp(key, "confirm")) snprintf(b, n, "%d", m->confirm);
     else if (!strncmp(key, "c_l", 3) && key[3] >= '1' && key[3] < '1' + CONFIRM_LINES && !key[4])
         snprintf(b, n, "%s", m->confirm && m->cline[key[3] - '1'][0] ? m->cline[key[3] - '1'] : " ");
-    else if (key[0] == 'r' && key[1] >= '1' && key[1] < '1' + ROWS && key[2] == '_') {
-        int r = key[1] - '1';
-        const char *f = key + 3;
+    else if (row_key(key, &rk) >= 0) {
+        int r = row_key(key, &rk);
+        const char *f = rk;
         int shown = r < m->nrows;
         const known_t *K = shown ? &KNOWN[m->rows[r]] : NULL;
         const pstate_t *p = shown ? &m->p[m->rows[r]] : NULL;

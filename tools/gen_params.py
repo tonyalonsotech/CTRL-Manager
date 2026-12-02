@@ -16,11 +16,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "params.json")
 VER_H = os.path.join(ROOT, "src", "version.h")
 
-ROWS = 9              # PLUGINS rows (src/manager.c ROWS, tools/gen_layout.py; 1.2.8: 7, for CTRL Hymn and CTRL MultiBand; 1.3.8: 8, CTRL Ogre; 1.4.1: 9, CTRL Mini)
+ROWS = 10             # PLUGINS rows (src/manager.c ROWS, tools/gen_layout.py; 1.2.8: 7, for CTRL Hymn and CTRL MultiBand; 1.3.8: 8, CTRL Ogre; 1.4.1: 9, CTRL Mini; 1.5.2: 10, CTRL Ultra)
 ROWS_1 = 6            # the rows before 1.2.8: row 7's parameters are appended at the end (params.lock)
 CONFIRM_LINES = 6     # item lines in the APPLY dialog (src/manager.c CONFIRM_LINES)
 PROG_FRAMES = 21      # the progress bar's pictures (src/manager.c PROG_FRAMES)
-ICONS = ["none", "giant", "mixbus", "duck", "manager", "generic", "dj", "hymn", "multiband", "ogre", "mini"]   # src/manager.c icon_index() ("dj": 1.2.5, "hymn", "multiband": 1.2.8, appended)
+ICONS = ["none", "giant", "mixbus", "duck", "manager", "generic", "dj", "hymn", "multiband", "ogre", "mini", "ultra"]   # src/manager.c icon_index() ("dj": 1.2.5, "hymn", "multiband": 1.2.8, appended)
 STATES = ["none", "install", "update", "installed", "q_install", "q_update", "unavailable"]         # src/manager.c row_state()
 OFFON = ["off", "on"]
 # the PRESETS page (src/presets.inc.c)

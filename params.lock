@@ -705,3 +705,17 @@ r9_rm_st
 r9_d3a
 r9_d3b
 r9_d3c
+r10_vis
+r10_icon
+r10_name
+r10_desc1
+r10_desc2
+r10_type
+r10_ver
+r10_state
+r10_act
+r10_rm
+r10_rm_st
+r10_d3a
+r10_d3b
+r10_d3c

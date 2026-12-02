@@ -2,10 +2,11 @@
   "name": "CTRL Manager",
   "vendor": "CTRL",
   "uid": "CtRm",
-  "version": 1500,
+  "version": 1600,
   "so": "ctrl_manager.so",
   "params": "params.json",
   "layout": "layout.conf",
+  "tile": "art/tile.png",
   "targets": [
     "armv7",
     "aarch64"

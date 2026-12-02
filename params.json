@@ -189,7 +189,8 @@
     "hymn",
     "multiband",
     "ogre",
-    "mini"
+    "mini",
+    "ultra"
    ],
    "live": true
   },
@@ -271,7 +272,8 @@
     "hymn",
     "multiband",
     "ogre",
-    "mini"
+    "mini",
+    "ultra"
    ],
    "live": true
   },
@@ -353,7 +355,8 @@
     "hymn",
     "multiband",
     "ogre",
-    "mini"
+    "mini",
+    "ultra"
    ],
    "live": true
   },
@@ -435,7 +438,8 @@
     "hymn",
     "multiband",
     "ogre",
-    "mini"
+    "mini",
+    "ultra"
    ],
    "live": true
   },
@@ -517,7 +521,8 @@
     "hymn",
     "multiband",
     "ogre",
-    "mini"
+    "mini",
+    "ultra"
    ],
    "live": true
   },
@@ -599,7 +604,8 @@
     "hymn",
     "multiband",
     "ogre",
-    "mini"
+    "mini",
+    "ultra"
    ],
    "live": true
   },
@@ -870,7 +876,8 @@
     "hymn",
     "multiband",
     "ogre",
-    "mini"
+    "mini",
+    "ultra"
    ],
    "live": true
   },
@@ -980,7 +987,8 @@
     "hymn",
     "multiband",
     "ogre",
-    "mini"
+    "mini",
+    "ultra"
    ],
    "live": true
   },
@@ -1090,7 +1098,8 @@
     "hymn",
     "multiband",
     "ogre",
-    "mini"
+    "mini",
+    "ultra"
    ],
    "live": true
   },
@@ -1200,7 +1209,8 @@
     "hymn",
     "multiband",
     "ogre",
-    "mini"
+    "mini",
+    "ultra"
    ],
    "live": true
   },
@@ -1310,7 +1320,8 @@
     "hymn",
     "multiband",
     "ogre",
-    "mini"
+    "mini",
+    "ultra"
    ],
    "live": true
   },
@@ -1420,7 +1431,8 @@
     "hymn",
     "multiband",
     "ogre",
-    "mini"
+    "mini",
+    "ultra"
    ],
    "live": true
   },
@@ -1530,7 +1542,8 @@
     "hymn",
     "multiband",
     "ogre",
-    "mini"
+    "mini",
+    "ultra"
    ],
    "live": true
   },
@@ -1640,7 +1653,8 @@
     "hymn",
     "multiband",
     "ogre",
-    "mini"
+    "mini",
+    "ultra"
    ],
    "live": true
   },
@@ -5450,7 +5464,8 @@
     "hymn",
     "multiband",
     "ogre",
-    "mini"
+    "mini",
+    "ultra"
    ],
    "live": true
   },
@@ -5569,7 +5584,8 @@
     "hymn",
     "multiband",
     "ogre",
-    "mini"
+    "mini",
+    "ultra"
    ],
    "live": true
   },
@@ -5688,7 +5704,8 @@
     "hymn",
     "multiband",
     "ogre",
-    "mini"
+    "mini",
+    "ultra"
    ],
    "live": true
   },
@@ -5780,6 +5797,126 @@
   {
    "key": "r9_d3c",
    "name": "Row 9 text 3c",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r10_vis",
+   "name": "Row 10 shown",
+   "options": [
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "r10_icon",
+   "name": "Row 10 icon",
+   "options": [
+    "none",
+    "giant",
+    "mixbus",
+    "duck",
+    "manager",
+    "generic",
+    "dj",
+    "hymn",
+    "multiband",
+    "ogre",
+    "mini",
+    "ultra"
+   ],
+   "live": true
+  },
+  {
+   "key": "r10_name",
+   "name": "Row 10 name",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r10_desc1",
+   "name": "Row 10 text 1",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r10_desc2",
+   "name": "Row 10 text 2",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r10_type",
+   "name": "Row 10 type",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r10_ver",
+   "name": "Row 10 version",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r10_state",
+   "name": "Row 10 state",
+   "options": [
+    "none",
+    "install",
+    "update",
+    "installed",
+    "q_install",
+    "q_update",
+    "unavailable"
+   ],
+   "live": true
+  },
+  {
+   "key": "r10_act",
+   "name": "Row 10 button",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "r10_rm",
+   "name": "Row 10 remove",
+   "type": "trigger",
+   "momentary": true
+  },
+  {
+   "key": "r10_rm_st",
+   "name": "Row 10 remove queued",
+   "options": [
+    "hidden",
+    "off",
+    "on"
+   ],
+   "live": true
+  },
+  {
+   "key": "r10_d3a",
+   "name": "Row 10 text 3a",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r10_d3b",
+   "name": "Row 10 text 3b",
+   "type": "readout",
+   "display": "string",
+   "live": true
+  },
+  {
+   "key": "r10_d3c",
+   "name": "Row 10 text 3c",
    "type": "readout",
    "display": "string",
    "live": true
