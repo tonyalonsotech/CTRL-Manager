@@ -31,7 +31,7 @@ for t in $targets; do
   [ -f "$so" ] || { echo "$so missing: run tools/build_device.sh first" >&2; exit 1; }
   # the bench is measured on Gen 1 (release.py labels it so): it goes into the armv7 zip only
   b=(); [ "$t" = armv7 ] && b=("${BENCH[@]}")
-  python3 "$SUB/tools/release.py" --so "$so" --skin "$SKIN" --entry build/pluginlist-entry.xml \
+  python3 "$SUB/tools/release.py" --so "$so" --skin "$SKIN" --entry build/pluginlist-entry.xml --extra LICENSE:LICENSE --extra NOTICE.md:NOTICE.md \
     --version "$VERSION" --about "$ABOUT" --repo tonyalonsotech/CTRL-Manager --license AGPL-3.0-only --id ctrl-manager ${b[@]+"${b[@]}"} -o dist
 done
 

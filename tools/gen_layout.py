@@ -40,12 +40,12 @@ STATUS_CY, PROG_Y = 118, 138
 STATUS_W = 640                          # (1.1.8: was 760; BETA stands at 690..800)
 TOPBTN_CY, TOPBTN_H = 120, 46
 HEAD_CY = 172
-ROW_TOP, ROW_PITCH, ROW_H = 188, 58, 54          # (1.4.1: 9 rows, for CTRL Mini; 1.3.8: 65 / 61 for 8; 1.2.8: 190, 74, 68 for 7; 84 / 76 for 6)
+ROW_TOP, ROW_PITCH, ROW_H = 188, 52, 49          # (1.5.2: 10 rows, for CTRL Ultra; 1.4.1: 58 / 54 for 9, CTRL Mini; 1.3.8: 65 / 61 for 8; 1.2.8: 190, 74, 68 for 7; 84 / 76 for 6)
 ROW_X, ROW_W = 16, 1248
-ICON_W, ICON_H = 100, 49                        # (1.4.1: was 112 x 55, 9 rows)
+ICON_W, ICON_H = 90, 44                         # (1.5.2: 10 rows; 1.4.1: 100 x 49, 9 rows; was 112 x 55)
 COL = {"icon": 28, "name": (156, 240), "desc": (404, 330), "type": (738, 124), "ver": (866, 140), "rm": (1062, 98), "btn": (1190, 136)}
 # (1.1.9: the description narrower, for REMOVE between the version and the row's button; "rm" and "btn" are (centre x, w))
-ROW_BTN_H = 44                                  # (1.4.1: was 48, 9 rows)
+ROW_BTN_H = 40                                  # (1.5.2: 10 rows; 1.4.1: 44, 9 rows; was 48)
 # the APPLY dialog
 DLG_X, DLG_Y, DLG_W, DLG_H = 230, 168, 820, 470
 DLG_LINE_CY0, DLG_LINE_PITCH = 270, 40
@@ -100,6 +100,7 @@ ICON_SRC = {"giant": "CTRL Giant/docs/preview.png", "mixbus": "CTRL MixBus/docs/
             "hymn": "CTRL Hymn/docs/preview.png", "multiband": "CTRL MultiBand/docs/preview.png",   # (1.2.8)
             "ogre": "CTRL Ogre/docs/preview.png",                     # (1.3.8)
             "mini": "CTRL Mini/docs/preview.png",                     # (1.4.1)
+            "ultra": "CTRL Ultra/docs/preview.png",                   # (1.5.2)
             "manager": "CTRL Manager/docs/preview.png"}                 # (1.2.9)
 ICON_TEXT = {"generic": "CTRL"}   # placeholders: a bordered box with the name
 

@@ -1,4 +1,6 @@
 [
   {"version": "1.5.0", "device": "MPC One (Gen2)", "firmware": "3.10.1", "date": "2026-11-30"},
-  {"version": "1.5.0", "device": "Force (Gen1)", "firmware": "3.10.1", "date": "2026-11-30"}
+  {"version": "1.5.0", "device": "Force (Gen1)", "firmware": "3.10.1", "date": "2026-11-30"},
+  {"version": "1.6.0", "device": "MPC One (Gen2)", "firmware": "3.10.1", "date": "2026-12-02"},
+  {"version": "1.6.0", "device": "Force (Gen1)", "firmware": "3.10.1", "date": "2026-12-02"}
 ]
