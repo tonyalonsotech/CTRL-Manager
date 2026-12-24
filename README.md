@@ -9,12 +9,14 @@ Plugin documentation
 
 CTRL Manager lets you manage your CTRL plugin collection directly on your MPC. Install and update plugins, organize wavetables, download and upload presets, and manage shared plugin settings without using a computer. CTRL Manager also gives you access to beta plugins.
 
-[Download for Gen 2](https://tonyalonso.tech/wiki/plugins/download/CTRL-Manager-1.5.0-Gen2.zip)
+[Download for Gen 2](https://tonyalonso.tech/wiki/plugins/download/CTRL-Manager-1.7.0-Gen2.zip)
 
-[Download for Gen 1](https://tonyalonso.tech/wiki/plugins/download/CTRL-Manager-1.5.0-Gen1.zip)
+[Download for Gen 1](https://tonyalonso.tech/wiki/plugins/download/CTRL-Manager-1.7.0-Gen1.zip)
 
 CTRL Manager version history:
 
+- **1.7.0:** Eleven more plugins on the PLUGINS page: CTRL 1776, CTRL Brick, CTRL Deck, CTRL Deck Route, CTRL Deres, CTRL EQ, CTRL Lama, CTRL Peak, CTRL Space, CTRL Wave and CTRL Wide. The list now has pages, with released plugins first. A downloaded preset brings its audio preview. New preset types: Bell, Brass and Key. BRICK is a Default Skin choice.
+- **1.6.0:** CTRL Ultra on the PLUGINS page.
 - **1.5.0:** Public release.
 
 ---
@@ -44,8 +46,8 @@ Your device will restart to complete the installation.
 ### Option 2: Install Manually
 
 1. Download the ZIP archive that matches your MPC:
-   - [**Gen 2**](https://tonyalonso.tech/wiki/plugins/download/CTRL-Manager-1.5.0-Gen2.zip): MPC Live III, MPC One G2, MPC Key G2, MPC XL, and Akai Force G2.
-   - [**Gen 1**](https://tonyalonso.tech/wiki/plugins/download/CTRL-Manager-1.5.0-Gen1.zip): MPC Live, Live II, One, X, Key 61, Key 37, and the Akai Force.
+   - [**Gen 2**](https://tonyalonso.tech/wiki/plugins/download/CTRL-Manager-1.7.0-Gen2.zip): MPC Live III, MPC One G2, MPC Key G2, MPC XL, and Akai Force G2.
+   - [**Gen 1**](https://tonyalonso.tech/wiki/plugins/download/CTRL-Manager-1.7.0-Gen1.zip): MPC Live, Live II, One, X, Key 61, Key 37, and the Akai Force.
 2. Extract the ZIP archive. It contains one folder named **CTRL - VST - CTRL Manager**.
 3. Connect your MPC to your computer with a USB cable.
 4. Put your MPC into **Controller Mode**: Tap the Controller Mode button. If your project has unsaved changes, the MPC asks whether to save them first.
@@ -100,7 +102,7 @@ The **PRESETS** page lets you browse and download presets for CTRL plugins.
 | Filter Type | Options |
 |---|---|
 | **Plugin:** | Installed Plugins, All Plugins, CTRL Giant, CTRL Hymn, CTRL Mini, CTRL Ogre |
-| **Type:** | All Types, Bass, Lead, Synth, Organ, Pad, Pluck, Piano, Vocal, Guitar, Strings, Wind, Percussion, Atmosphere, FX, Sweep, Hit |
+| **Type:** | All Types, Atmosphere, Bass, Bell, Brass, FX, Guitar, Hit, Key, Lead, Organ, Pad, Percussion, Pluck, Strings, Sweep, Synth, Vocal, Wind |
 | **Artist:** | All Artists, Specific Artist |
 | **Exclude Custom Wavetables:** | Exclude presets which do not use stock wavetables |
 
@@ -122,7 +124,7 @@ After uploading a preset, you may need to refresh the list to see how it appears
 | **Type:** | Sound type. |
 | **Tables:** | Indicates whether the preset includes custom wavetables. |
 | **Released:** | Date the preset was uploaded. |
-| **Download:** | The button used to download the preset to your MPC. |
+| **Download:** | The button used to download the preset to your MPC. Its audio preview is saved with it. |
 
 ---
 
@@ -239,6 +241,10 @@ When you are finished, tap **WRITE** to apply your changes.
 ![CTRL Manager Plugins page](https://tonyalonso.tech/wiki/plugins/gfx/ctrlManager/manual/plugins.png)
 
 The **PLUGINS** page lets you install, update, and remove CTRL plugins on your MPC.
+
+Use the arrows below the list to turn the page. Plugins with a release version come first.
+
+**CTRL Deck and CTRL Deck Route:** Installing or updating **CTRL Deck** also installs or updates **CTRL Deck Route**. **CTRL Deck Route** can also be installed on its own.
 
 ### Installing or Updating
 

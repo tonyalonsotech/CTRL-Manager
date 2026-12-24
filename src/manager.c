@@ -54,7 +54,8 @@ typedef struct {
 
 #define SITE_URL "https://tonyalonso.tech/"   /* the website; "CTRL Manager Data/site.txt" or CTRLM_SITE points elsewhere (testing) */
 #define WORK_DIR "/tmp/ctrl-manager"
-#define ROWS 10          /* rows on the PLUGINS page (tools/gen_params.py ROWS; 1.2.8: 7; 1.3.8: 8, for CTRL Ogre; 1.4.1: 9, CTRL Mini; 1.5.2: 10, CTRL Ultra) */
+#define PAGE_ROWS 7      /* (1.6.1, the user) PLUGINS rows on one page (tools/gen_params.py PAGE_ROWS); turn pages for the rest */
+#define ROWS 10          /* row parameters r1..r10 (only the first PAGE_ROWS drawn since 1.6.1); rows on the PLUGINS page (tools/gen_params.py ROWS; 1.2.8: 7; 1.3.8: 8, for CTRL Ogre; 1.4.1: 9, CTRL Mini; 1.5.2: 10, CTRL Ultra) */
 #define CONFIRM_LINES 6  /* item lines in the APPLY dialog (tools/gen_layout.py) */
 #define PROG_FRAMES 21   /* the progress bar's pictures (tools/gen_layout.py) */
 #define PATHN 1024
@@ -69,23 +70,46 @@ typedef struct {
     const char *type;
     const char *icon;    /* an icon option of rN_icon (tools/gen_params.py ICONS) */
     int self;            /* CTRL Manager itself (1.2.9: always listed, so it can update itself; never REMOVE) */
+    const char *with;    /* (1.7.0) installing or updating it installs or updates this plugin too (not the other way round) */
 } known_t;
 
 static const known_t KNOWN[] = {
-    {"CTRL Giant", "CTRL-Giant", "Multi Oscillator Wavetable Synthesizer", "Instrument", "giant", 0},
-    {"CTRL MixBus", "CTRL-MixBus", "Essential mixing and processing tools unified in one plugin", "Mixing", "mixbus", 0},
-    {"CTRL Duck", "CTRL-Duck", "Sidechain ducking plugin with send, receive, EQ and filter controls", "Mixing", "duck", 0},
-    {"CTRL DJ", "CTRL-DJ", "A multi-FX plugin inspired by the effects found on industry standard club DJ mixers.", "FX", "dj", 0},   /* (1.2.6, the user's text) */
-    {"CTRL Hymn", "CTRL-Hymn", "A fully synthesized 64-voice string machine", "Instrument", "hymn", 0},   /* (1.2.8, from its catalog text) */
+    {"CTRL Giant", "CTRL-Giant", "Multi Oscillator Wavetable Synthesizer", "Instrument", "giant", 0, NULL},
+    {"CTRL MixBus", "CTRL-MixBus", "Essential mixing and processing tools unified in one plugin", "Mixing", "mixbus", 0, NULL},
+    {"CTRL Duck", "CTRL-Duck", "Sidechain ducking plugin with send, receive, EQ and filter controls", "Mixing", "duck", 0, NULL},
+    {"CTRL DJ", "CTRL-DJ", "A multi-FX plugin inspired by the effects found on industry standard club DJ mixers.", "FX", "dj", 0, NULL},   /* (1.2.6, the user's text) */
+    {"CTRL Hymn", "CTRL-Hymn", "A fully synthesized 64-voice string machine", "Instrument", "hymn", 0, NULL},   /* (1.2.8, from its catalog text) */
     {"CTRL MultiBand", "CTRL-MultiBand", "A 3-band compressor that pushes each band down above the threshold and pulls it up below it",
-     "Compressor", "multiband", 0},   /* (1.3.4, the user) */
+     "Compressor", "multiband", 0, NULL},   /* (1.3.4, the user) */
     {"CTRL Ogre", "CTRL-Ogre", "A compact synth with three VCO models, a sub, noise, filters, FX and deep modulation", "Instrument",
-     "ogre", 0},   /* (1.3.8; 1.3.9: the user's text, shortened to fit) */
+     "ogre", 0, NULL},   /* (1.3.8; 1.3.9: the user's text, shortened to fit) */
     {"CTRL Mini", "CTRL-Mini", "A compact wavetable synth with a sub, noise, per-voice filters, FX and deep modulation", "Instrument",
-     "mini", 0},   /* (1.4.1, the user) */
+     "mini", 0, NULL},   /* (1.4.1, the user) */
     {"CTRL Ultra", "CTRL-Ultra", "A warm virtual analog synth with two oscillators, digital waves, a sub, a filter, FX and a patch bay",
-     "Instrument", "ultra", 0},   /* (1.5.2, the user) */
-    {"CTRL Manager", "CTRL-Manager", "Install CTRL plugins, presets and wavetables", "Utility", "manager", 1},
+     "Instrument", "ultra", 0, NULL},   /* (1.5.2, the user) */
+    {"CTRL Brick", "CTRL-Brick", "Maximum loudness. Zero unwanted distortion. Pushes your sound to the limit, clarity intact",
+     "Mastering", "brick", 0, NULL},   /* (1.6.1, the user's text, shortened to fit) */
+    {"CTRL EQ", "CTRL-EQ", "A 7-band visual parametric EQ with custom filter slopes, sidechaining and visual controls", "Mixing",
+     "eq", 0, NULL},   /* (1.6.1, the user's text, shortened to fit) */
+    {"CTRL Wave", "CTRL-Wave", "A live waveform of your track, coloured by frequency and synced to the beat, drawn on the MPC screen",
+     "Utility", "wave", 0, NULL},   /* (1.6.2: its logo and docs/preview.png in) */
+    {"CTRL 1776", "CTRL-1776", "A FET compressor with two live VU meters, the classic ratios and ALL, and a detector you can EQ",
+     "Compressor", "1776", 0, NULL},   /* (1.6.5: from its catalog summary, shortened to fit) */
+    {"CTRL Deres", "CTRL-Deres", "Finds harsh resonances and turns down just those frequencies, live, on a graph", "Mixing",
+     "deres", 0, NULL},   /* (1.6.5: from its manual) */
+    {"CTRL Lama", "CTRL-Lama", "Distortion, bit crusher, 33 filters, flanger, bass boost and compressor, with tempo-synced LFOs",
+     "FX", "lama", 0, NULL},   /* (1.6.5: from its catalog summary) */
+    {"CTRL Space", "CTRL-Space", "Reverb with a tempo-synced echo in front: ROOM, HALL and SPACE types, freeze and movement", "FX",
+     "space", 0, NULL},   /* (1.6.5: from its catalog summary) */
+    {"CTRL Wide", "CTRL-Wide", "Stereo widener that disappears in mono: size, speed, cuts, width, bass mono and a mono check",
+     "Mixing", "wide", 0, NULL},   /* (1.6.5: from its catalog summary) */
+    {"CTRL Peak", "CTRL-Peak", "A four-band transient shaper: more or less punch in each band, with a live display", "Mixing",
+     "peak", 0, NULL},   /* (1.7.0) */
+    {"CTRL Deck", "CTRL-Deck", "Four DJ decks and a mixer in sync with your project: hot cues, loops, stems and effects", "Instrument",
+     "deck", 0, "CTRL Deck Route"},   /* (1.7.0) */
+    {"CTRL Deck Route", "CTRL-Deck-Route", "Sends a track to one or two CTRL Duck buses and plays another bus in its place", "Utility",
+     "deckroute", 0, NULL},   /* (1.7.0) */
+    {"CTRL Manager", "CTRL-Manager", "Install CTRL plugins, presets and wavetables", "Utility", "manager", 1, NULL},
 };
 #define NKNOWN ((int)(sizeof KNOWN / sizeof KNOWN[0]))
 
@@ -120,6 +144,7 @@ typedef struct {
     ver_t online_rel, online_any;   /* (1.1.8) the newest release (version ending in 0) and the newest of all (betas: 1-9) */
     char url_rel[PATHN], url_any[PATHN];
     int queued;
+    int along;              /* (1.7.0) queued because the plugin it comes with is (known_t with) */
     int remove;             /* (1.1.9) queued for removal (REMOVE): every copy of its folder goes at APPLY */
 } pstate_t;
 
@@ -142,7 +167,8 @@ typedef struct {
     int beta;                /* (1.1.8) the PLUGINS page's BETA: offer beta versions (ending in 1-9) too; off by default; kept in
                               * CTRL Manager Data/beta.txt (there = on) */
     pstate_t p[NKNOWN];
-    int rows[ROWS], nrows;   /* KNOWN index shown on each row */
+    int rows[PAGE_ROWS], nrows;   /* KNOWN index shown on each row of the page */
+    int page;                /* (1.6.1) the PLUGINS page shown (kept over REFRESH, BETA, UPDATE ALL and APPLY) */
 
     char status[200];
     int kind;
@@ -681,7 +707,7 @@ static void read_online(mgr_t *m) {
 /* ---- what the rows show ---- */
 
 /* (1.3.5, the user's fixed order, not changeable) by type, Instrument first and the other types alphabetically, then by name
- * alphabetically within each type */
+ * alphabetically within each type. (1.6.5, the user) plugins with a release version always come first, each group in that order */
 static int row_cmp(const void *a, const void *b) {
     const known_t *x = &KNOWN[*(const int *)a], *y = &KNOWN[*(const int *)b];
     int xi = !strcmp(x->type, "Instrument"), yi = !strcmp(y->type, "Instrument");
@@ -689,19 +715,47 @@ static int row_cmp(const void *a, const void *b) {
     int c = strcasecmp(x->type, y->type);
     return c ? c : strcasecmp(x->name, y->name);
 }
+/* (1.6.5) a plugin with a release version: one on the website (x.y.0, whatever BETA shows), or installed here (offline too) */
+static int has_release(const pstate_t *p) {
+    ver_t iv;
+    return p->online_rel.a >= 0 || (p->inst[0] && parse_ver(p->inst, &iv) && iv.c == 0);
+}
+
+#define PL_PAGES ((NKNOWN + PAGE_ROWS - 1) / PAGE_ROWS)
 
 static void build_rows(mgr_t *m) {   /* mu held */
     int all[NKNOWN];
     for (int i = 0; i < NKNOWN; i++) all[i] = i;   /* (1.2.9, the user) every plugin, CTRL Manager too */
     qsort(all, NKNOWN, sizeof all[0], row_cmp);
+    int ord[NKNOWN], n = 0;                          /* (1.6.5) the released first, each group kept in row_cmp's order */
+    for (int pass = 1; pass >= 0; pass--)
+        for (int i = 0; i < NKNOWN; i++) if (has_release(&m->p[all[i]]) == pass) ord[n++] = all[i];
+    memcpy(all, ord, sizeof all);
+    if (m->page >= PL_PAGES) m->page = PL_PAGES - 1;
+    if (m->page < 0) m->page = 0;
     m->nrows = 0;
-    for (int i = 0; i < NKNOWN && m->nrows < ROWS; i++) m->rows[m->nrows++] = all[i];
+    for (int i = m->page * PAGE_ROWS; i < NKNOWN && m->nrows < PAGE_ROWS; i++) m->rows[m->nrows++] = all[i];
 }
 
 static int count_queued(const mgr_t *m) {   /* installs, updates and (1.1.9) removals waiting for APPLY */
     int n = 0;
     for (int i = 0; i < NKNOWN; i++) n += m->p[i].queued || m->p[i].remove;
     return n;
+}
+/* (1.7.0) after any change to the queue: a plugin queued brings the one it comes with (known_t with), if that can be installed or
+ * updated, and that one is not removed meanwhile; no longer queued, it lets go of what it brought. mu held */
+static void queue_along(mgr_t *m) {
+    for (int i = 0; i < NKNOWN; i++) {
+        for (int k = 0; KNOWN[i].with && k < NKNOWN; k++) {
+            if (strcmp(KNOWN[k].name, KNOWN[i].with)) continue;
+            pstate_t *p = &m->p[k];
+            if (m->p[i].queued) {
+                p->remove = 0;
+                if (!p->queued && (has_update(p) || can_install(p))) p->queued = p->along = 1;
+            } else if (p->along)
+                p->queued = p->along = 0;
+        }
+    }
 }
 static int count_updates(const mgr_t *m) {
     int n = 0;
@@ -737,6 +791,7 @@ static void do_refresh(mgr_t *m) {
         if (m->p[i].queued && !has_update(&m->p[i]) && !can_install(&m->p[i])) m->p[i].queued = 0;
         if (m->p[i].remove && !m->p[i].inst[0]) m->p[i].remove = 0;
     }
+    queue_along(m);
     build_rows(m);
     int nup = count_updates(m);
     if (!m->online)
@@ -1271,6 +1326,11 @@ static void mgr_set_param(void *inst, const char *key, const char *val) {
         m->confirm = 0;
         bump(m);
         if (idle && count_queued(m)) start_job(m, J_PREPARE);
+    } else if ((!strcmp(key, "pl_prev") || !strcmp(key, "pl_next")) && !m->confirm) {
+        /* (1.6.1) the pages, also while busy (a REFRESH, an APPLY's downloads); what is queued stays queued */
+        m->page += key[3] == 'n' ? 1 : -1;
+        build_rows(m);
+        bump(m);
     } else if (m->confirm || !idle) {
         /* the dialog is open, or the worker is busy: nothing else is tappable */
     } else if (!strcmp(key, "refresh")) start_job(m, J_REFRESH);
@@ -1283,6 +1343,7 @@ static void mgr_set_param(void *inst, const char *key, const char *val) {
         pick_online(m);
         for (int i = 0; i < NKNOWN; i++)   /* a queued item that is no longer possible drops out */
             if (m->p[i].queued && !has_update(&m->p[i]) && !can_install(&m->p[i])) m->p[i].queued = 0;
+        queue_along(m);
         build_rows(m);
         int nup = count_updates(m);
         if (m->online)
@@ -1297,16 +1358,19 @@ static void mgr_set_param(void *inst, const char *key, const char *val) {
     }
     else if (!strcmp(key, "update_all")) {
         for (int i = 0; i < NKNOWN; i++) if (has_update(&m->p[i]) && !m->p[i].remove) m->p[i].queued = 1;
+        queue_along(m);
         build_rows(m);
         bump(m);
     } else if (!strcmp(key, "apply")) {
         if (count_queued(m)) open_confirm(m);
+
     } else if (row_key(key, &rk) >= 0 && !strcmp(rk, "act")) {
         int r = row_key(key, &rk);
         if (r >= 0 && r < m->nrows) {
             pstate_t *p = &m->p[m->rows[r]];
             if (p->queued) p->queued = 0;
             else if (has_update(p) || can_install(p)) p->queued = 1, p->remove = 0;   /* (an update instead of a removal) */
+            queue_along(m);
             bump(m);
         }
     } else if (row_key(key, &rk) >= 0 && !strcmp(rk, "rm")) {   /* (1.1.9) REMOVE: tap again to undo */
@@ -1315,6 +1379,7 @@ static void mgr_set_param(void *inst, const char *key, const char *val) {
             pstate_t *p = &m->p[m->rows[r]];
             p->remove = !p->remove;
             if (p->remove) p->queued = 0;   /* (a removal instead of an update) */
+            queue_along(m);
             bump(m);
         }
     }
@@ -1373,7 +1438,7 @@ static int row_state(const mgr_t *m, int r) {   /* rN_state option index (tools/
 }
 
 static int icon_index(const char *icon) {   /* rN_icon options (tools/gen_params.py ICONS) */
-    static const char *ICONS[] = {"none", "giant", "mixbus", "duck", "manager", "generic", "dj", "hymn", "multiband", "ogre", "mini", "ultra"};   /* ("dj": 1.2.5; 1.2.8; "ogre": 1.3.8; "mini": 1.4.1; "ultra": 1.5.2) */
+    static const char *ICONS[] = {"none", "giant", "mixbus", "duck", "manager", "generic", "dj", "hymn", "multiband", "ogre", "mini", "ultra", "brick", "eq", "wave", "1776", "deres", "lama", "space", "wide", "peak", "deck", "deckroute"};   /* ("dj": 1.2.5; 1.2.8; "ogre": 1.3.8; "mini": 1.4.1; "ultra": 1.5.2; 1.6.1; "wave": 1.6.2; 1.6.5; 1.7.0) */
     for (int i = 1; i < (int)(sizeof ICONS / sizeof ICONS[0]); i++) if (!strcmp(icon, ICONS[i])) return i;
     return 5;
 }
@@ -1411,6 +1476,11 @@ static int mgr_get_param(void *inst, const char *key, char *b, int n) {
         snprintf(b, n, "%d", idle && any);
     } else if (!strcmp(key, "apply_vis")) snprintf(b, n, "%d", idle && count_queued(m) > 0);
     else if (!strcmp(key, "confirm")) snprintf(b, n, "%d", m->confirm);
+    else if (!strcmp(key, "pl_page")) {   /* (1.6.1) blanked under the dialog, as the rows' text */
+        if (m->confirm) snprintf(b, n, " ");
+        else snprintf(b, n, "Page %d of %d  \xc2\xb7  %d plugins", m->page + 1, PL_PAGES, NKNOWN);
+    } else if (!strcmp(key, "pl_prev_vis")) snprintf(b, n, "%d", !m->confirm && m->page > 0);
+    else if (!strcmp(key, "pl_next_vis")) snprintf(b, n, "%d", !m->confirm && m->page < PL_PAGES - 1);
     else if (!strncmp(key, "c_l", 3) && key[3] >= '1' && key[3] < '1' + CONFIRM_LINES && !key[4])
         snprintf(b, n, "%s", m->confirm && m->cline[key[3] - '1'][0] ? m->cline[key[3] - '1'] : " ");
     else if (row_key(key, &rk) >= 0) {
@@ -1439,6 +1509,7 @@ static int mgr_get_param(void *inst, const char *key, char *b, int n) {
             else snprintf(b, n, "\xe2\x80\x94");
         } else ok = 0;
     } else if (!strcmp(key, "beta_st")) snprintf(b, n, "%d", m->beta);
+    else if (!strcmp(key, "pl_prev") || !strcmp(key, "pl_next")) snprintf(b, n, "0");
     else if (!strcmp(key, "noop") || !strcmp(key, "refresh") || !strcmp(key, "beta") || !strcmp(key, "update_all") || !strcmp(key, "apply") ||
                !strcmp(key, "confirm_ok") || !strcmp(key, "confirm_cancel"))
         snprintf(b, n, "0");

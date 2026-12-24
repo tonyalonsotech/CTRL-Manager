@@ -40,12 +40,12 @@ STATUS_CY, PROG_Y = 118, 138
 STATUS_W = 640                          # (1.1.8: was 760; BETA stands at 690..800)
 TOPBTN_CY, TOPBTN_H = 120, 46
 HEAD_CY = 172
-ROW_TOP, ROW_PITCH, ROW_H = 188, 52, 49          # (1.5.2: 10 rows, for CTRL Ultra; 1.4.1: 58 / 54 for 9, CTRL Mini; 1.3.8: 65 / 61 for 8; 1.2.8: 190, 74, 68 for 7; 84 / 76 for 6)
+ROW_TOP, ROW_PITCH, ROW_H = 188, 67, 62          # (1.6.1, the user: 7 a page, roomier, the pages' footer under them; 1.5.2: 10 rows, for CTRL Ultra; 1.4.1: 58 / 54 for 9, CTRL Mini; 1.3.8: 65 / 61 for 8; 1.2.8: 190, 74, 68 for 7; 84 / 76 for 6)
 ROW_X, ROW_W = 16, 1248
-ICON_W, ICON_H = 90, 44                         # (1.5.2: 10 rows; 1.4.1: 100 x 49, 9 rows; was 112 x 55)
+ICON_W, ICON_H = 112, 55                        # (1.6.1: full size again; 1.5.2: 10 rows; 1.4.1: 100 x 49, 9 rows; was 112 x 55)
 COL = {"icon": 28, "name": (156, 240), "desc": (404, 330), "type": (738, 124), "ver": (866, 140), "rm": (1062, 98), "btn": (1190, 136)}
 # (1.1.9: the description narrower, for REMOVE between the version and the row's button; "rm" and "btn" are (centre x, w))
-ROW_BTN_H = 40                                  # (1.5.2: 10 rows; 1.4.1: 44, 9 rows; was 48)
+ROW_BTN_H = 48                                  # (1.6.1: full size again; 1.5.2: 10 rows; 1.4.1: 44, 9 rows; was 48)
 # the APPLY dialog
 DLG_X, DLG_Y, DLG_W, DLG_H = 230, 168, 820, 470
 DLG_LINE_CY0, DLG_LINE_PITCH = 270, 40
@@ -101,6 +101,13 @@ ICON_SRC = {"giant": "CTRL Giant/docs/preview.png", "mixbus": "CTRL MixBus/docs/
             "ogre": "CTRL Ogre/docs/preview.png",                     # (1.3.8)
             "mini": "CTRL Mini/docs/preview.png",                     # (1.4.1)
             "ultra": "CTRL Ultra/docs/preview.png",                   # (1.5.2)
+            "brick": "CTRL Brick/docs/preview.png", "eq": "CTRL EQ/docs/preview.png",   # (1.6.1)
+            "wave": "CTRL Wave/docs/preview.png",                     # (1.6.2)
+            "1776": "CTRL 1776/docs/preview.png", "deres": "CTRL Deres/docs/preview.png",   # (1.6.5)
+            "lama": "CTRL Lama/docs/preview.png", "space": "CTRL Space/docs/preview.png",
+            "wide": "CTRL Wide/docs/preview.png",
+            "peak": "CTRL Peak/docs/preview.png", "deck": "CTRL Deck/docs/preview.png",   # (1.7.0)
+            "deckroute": "CTRL Deck Route/docs/preview.png",
             "manager": "CTRL Manager/docs/preview.png"}                 # (1.2.9)
 ICON_TEXT = {"generic": "CTRL"}   # placeholders: a bordered box with the name
 
@@ -564,7 +571,7 @@ def btn(cx, cy, w, h, key, img, when=None, img_on=None, text=None):
             % (cx, cy, key, ART, img, ART, img, w, h, t, " when=" + when if when else ""))
 
 
-FLASH = set(G.FLASH)   # (1.2.4) buttons lit for a moment when tapped (tools/gen_params.py FLASH)
+FLASH = set(G.FLASH + G.FLASH_2)   # (1.2.4) buttons lit for a moment when tapped (tools/gen_params.py FLASH)
 LIT = set()            # the pictures they need a lit copy of (filled by btn(), drawn by lit())
 
 
@@ -631,7 +638,7 @@ def build():
     L += state_button(880, TOPBTN_CY, 140, TOPBTN_H, "refresh", "refresh_vis", ("top_refresh_dim", "top_refresh"))
     L += state_button(1032, TOPBTN_CY, 150, TOPBTN_H, "update_all", "updall_vis", ("blank", "top_updall"))
     L += state_button(1186, TOPBTN_CY, 140, TOPBTN_H, "apply", "apply_vis", ("blank", "top_apply"))
-    for r in range(1, G.ROWS + 1):
+    for r in range(1, G.PAGE_ROWS + 1):   # (1.6.1) rows 8-10 are never drawn: the pages show 7
         k = "r%d_" % r
         t = ROW_TOP + ROW_PITCH * (r - 1)
         c = t + ROW_H // 2
@@ -643,8 +650,8 @@ def build():
         dx, dw = COL["desc"]
         L.append(readout(dx + dw // 2, c - 13, dw, 26, k + "desc1", 22, P.MUTED))
         L.append(readout(dx + dw // 2, c + 13, dw, 26, k + "desc2", 22, P.MUTED))
-        for i, ch in enumerate("abc"):   # (1.2.6) a longer description: three lines, 20 px (the engine blanks the set not used)
-            L.append(readout(dx + dw // 2, c - 17 + 17 * i, dw, 20, k + "d3" + ch, 18, P.MUTED))   # (1.4.1: 17 apart, 18 px: 9 rows)
+        for i, ch in enumerate("abc"):   # (1.2.6) a longer description: three lines (the engine blanks the set not used)
+            L.append(readout(dx + dw // 2, c - 19 + 19 * i, dw, 20, k + "d3" + ch, 19, P.MUTED))   # (1.6.1: 19 apart, 19 px: 7 rows)
         tx, tw = COL["type"]
         L.append(readout(tx + tw // 2, c, tw, 28, k + "type", 22, P.TEXT))
         vx, vw = COL["ver"]
@@ -658,6 +665,10 @@ def build():
         rx, rw = COL["rm"]
         L.append(btn(rx, c, rw, ROW_BTN_H, k + "rm", "btn_remove", k + "rm_st:off", "btn_remove_press"))
         L.append(btn(rx, c, rw, ROW_BTN_H, k + "rm", "btn_removing", k + "rm_st:on", "btn_remove_press"))
+    # (1.6.1, the user) the pages, as the PRESETS page's footer
+    L.append(readout(640, PS_FOOT_CY, 260, 30, "pl_page", 24, P.MUTED, align="center"))
+    L.append(btn(470, PS_FOOT_CY, 56, 40, "pl_prev", "nav_prev", "pl_prev_vis:on", "nav_prev_on"))
+    L.append(btn(810, PS_FOOT_CY, 56, 40, "pl_next", "nav_next", "pl_next_vis:on", "nav_next_on"))
     # the APPLY dialog, over everything (the engine blanks the rows and the top bar while it is open)
     L.append(btn(W // 2, Y0 + H // 2, W, H, "noop", "dim", "confirm:on"))
     L.append(btn(DLG_X + DLG_W // 2, DLG_Y + DLG_H // 2, DLG_W, DLG_H, "noop", "dlg_panel", "confirm:on"))

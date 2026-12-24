@@ -17,10 +17,11 @@ OUT = os.path.join(ROOT, "params.json")
 VER_H = os.path.join(ROOT, "src", "version.h")
 
 ROWS = 10             # PLUGINS rows (src/manager.c ROWS, tools/gen_layout.py; 1.2.8: 7, for CTRL Hymn and CTRL MultiBand; 1.3.8: 8, CTRL Ogre; 1.4.1: 9, CTRL Mini; 1.5.2: 10, CTRL Ultra)
+PAGE_ROWS = 7         # (1.6.1, the user) PLUGINS rows shown on one page (src/manager.c PAGE_ROWS); rows 8-10 stay as parameters
 ROWS_1 = 6            # the rows before 1.2.8: row 7's parameters are appended at the end (params.lock)
 CONFIRM_LINES = 6     # item lines in the APPLY dialog (src/manager.c CONFIRM_LINES)
 PROG_FRAMES = 21      # the progress bar's pictures (src/manager.c PROG_FRAMES)
-ICONS = ["none", "giant", "mixbus", "duck", "manager", "generic", "dj", "hymn", "multiband", "ogre", "mini", "ultra"]   # src/manager.c icon_index() ("dj": 1.2.5, "hymn", "multiband": 1.2.8, appended)
+ICONS = ["none", "giant", "mixbus", "duck", "manager", "generic", "dj", "hymn", "multiband", "ogre", "mini", "ultra", "brick", "eq", "wave", "1776", "deres", "lama", "space", "wide", "peak", "deck", "deckroute"]   # (1.6.1: "brick", "eq"; 1.6.2: "wave"; 1.6.5: 1776, deres, lama, space, wide; 1.7.0: peak, deck, deckroute) src/manager.c icon_index() ("dj": 1.2.5, "hymn", "multiband": 1.2.8, appended)
 STATES = ["none", "install", "update", "installed", "q_install", "q_update", "unavailable"]         # src/manager.c row_state()
 OFFON = ["off", "on"]
 # the PRESETS page (src/presets.inc.c)
@@ -46,7 +47,8 @@ FLASH = (["ps_refresh", "ps_prev", "ps_next", "pick_prev", "pick_next", "pick_cl
          ["up_play", "up_stop", "up_use", "up_trim_cancel",
           "wt_reload", "wt_write", "wt_up", "wt_down", "wt_to1", "wt_to2", "wt_to3", "wt_del", "wt_c_ok", "wt_c_cancel"] +
          ["kb_" + c for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"] +
-         ["kb_space", "kb_sh", "kb_back", "kb_clear", "kb_done", "kb_cancel"])   # (1.1.5) a WAVETABLES slot (src/wavetables.inc.c wt_get)
+         ["kb_space", "kb_sh", "kb_back", "kb_clear", "kb_done", "kb_cancel"])
+FLASH_2 = ["pl_prev", "pl_next"]   # (1.6.1) lit when tapped too; their "_fl" parameters appended at the end   # (1.1.5) a WAVETABLES slot (src/wavetables.inc.c wt_get)
 
 
 def version():
@@ -184,6 +186,11 @@ def params():
         P += row_params(r)
         P += [trigger("r%d_rm" % r, "Row %d remove" % r), options("r%d_rm_st" % r, "Row %d remove queued" % r, ["hidden", "off", "on"])]
         P += [readout("r%d_d3%s" % (r, c), "Row %d text 3%s" % (r, c)) for c in "abc"]
+    # (1.6.1, appended) the PLUGINS page's pages: PAGE_ROWS rows each, back / on and "Page x of y", as the PRESETS page
+    P += [trigger("pl_prev", "Plugins page back"), trigger("pl_next", "Plugins page on"),
+          options("pl_prev_vis", "Plugins page back shown", OFFON), options("pl_next_vis", "Plugins page on shown", OFFON),
+          readout("pl_page", "Plugins page")]
+    P += [options(k + "_fl", "%s lit" % k, OFFON) for k in FLASH_2]
     return P
 
 

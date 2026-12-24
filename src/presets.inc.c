@@ -30,8 +30,9 @@
 #define PV_MAX_BYTES (4u << 20)
 #define PV_MAX_SECS 30
 
-static const char *PTYPES[] = {"Bass", "Lead", "Synth", "Organ", "Pad", "Pluck", "Piano", "Vocal", "Guitar", "Strings", "Wind",
-                               "Percussion", "Atmosphere", "FX", "Sweep", "Hit"};   /* the website's TYPES */
+/* the website's TYPES (the user's list, 2026-12-13: "Key" took "Piano"'s place; = the instruments' ctrl_tags.h CTAG_TYPES) */
+static const char *PTYPES[] = {"Atmosphere", "Bass", "Bell", "Brass", "FX", "Guitar", "Hit", "Key", "Lead", "Organ", "Pad", "Percussion", "Pluck",
+                               "Strings", "Sweep", "Synth", "Vocal", "Wind"};
 #define NPTYPES ((int)(sizeof PTYPES / sizeof PTYPES[0]))
 
 typedef struct { char id[17], name[40]; } ptab_t;
@@ -168,7 +169,12 @@ static const char *preset_member(void *ud, const char *key, const char *v) {
     if (!strcmp(key, "name")) return j_str(v, p->name, sizeof p->name);
     if (!strcmp(key, "artist")) return j_str(v, p->artist, sizeof p->artist);
     if (!strcmp(key, "plugin")) return j_str(v, p->plugin, sizeof p->plugin);
-    if (!strcmp(key, "type")) { if (*j_ws(v) == '"') return j_str(v, p->type, sizeof p->type); return NULL; }
+    if (!strcmp(key, "type")) {
+        if (*j_ws(v) != '"') return NULL;
+        const char *r = j_str(v, p->type, sizeof p->type);
+        if (!strcasecmp(p->type, "Piano")) snprintf(p->type, sizeof p->type, "Key");   /* (2026-12-13) the site's old name for Key */
+        return r;
+    }
     if (!strcmp(key, "released")) { if (*j_ws(v) == '"') return j_str(v, p->released, sizeof p->released); return NULL; }
     if (!strcmp(key, "order")) { p->order = (int)j_num(v); return NULL; }
     if (!strcmp(key, "preview")) { p->preview = j_bool(v); return NULL; }
@@ -555,6 +561,33 @@ static void safe_file_name(const char *s, char *out, size_t n) {
     if (!o || out[0] == '.') snprintf(out, n, "Preset");
 }
 
+/* (1.6.6, the user) a preset's preview beside it, named as it: CTRL plugins' PRESETS pages play it.
+ * 1 written, 0 one is there already (it stays), -1 not an MP3, or not written */
+static int ps_keep_preview(const char *xpl, const char *mp3, size_t len) {
+    static const char *const X[] = { ".wav", ".mp3", ".WAV", ".MP3" };
+    const uint8_t *b = (const uint8_t *)mp3;
+    char f[PATHN * 3];
+    const int k = (int)strlen(xpl) - 4;
+    if (k < 1) return -1;
+    for (int i = 0; i < 4; i++) {
+        snprintf(f, sizeof f, "%.*s%s", k, xpl, X[i]);
+        if (is_file(f)) return 0;
+    }
+    if (!b || len < 128 || (memcmp(b, "ID3", 3) && !(b[0] == 0xff && (b[1] & 0xe0) == 0xe0))) return -1;
+    snprintf(f, sizeof f, "%.*s.mp3", k, xpl);
+    return write_atomic(f, mp3, len) ? -1 : 1;
+}
+
+/* a preview just played, for a preset downloaded without one (before 1.6.6) */
+static void ps_fill_preview(const mgr_t *m, const char *id, const char *mp3, size_t len) {
+    char p[PATHN * 2], *save = NULL;
+    ps_data_path(m, "downloads.txt", p, sizeof p);
+    char *b = slurp(p, 1u << 20, NULL);
+    for (char *l = b ? strtok_r(b, "\r\n", &save) : NULL; l; l = strtok_r(NULL, "\r\n", &save))
+        if (strlen(l) > 33 && l[32] == '\t' && !strncmp(l, id, 32) && is_file(l + 33)) ps_keep_preview(l + 33, mp3, len);
+    free(b);
+}
+
 static void ps_download(mgr_t *m) {
     struct ps_state *s = m->ps;
     preset_t p;
@@ -623,6 +656,14 @@ static void ps_download(mgr_t *m) {
         }
         free(sk.buf);
     }
+    int mute = 0;
+    if (!why && p.preview) {
+        char url[PATHN * 2];
+        sink_t sk = {0};
+        snprintf(url, sizeof url, "%splugins/presets/api/file.php?kind=preview&id=%s", m->site, p.id);
+        mute = fetch(m, url, &sk, NULL, 0, 1) || !sk.buf || sk.len > PV_MAX_BYTES || ps_keep_preview(dest, sk.buf, sk.len) < 0;
+        free(sk.buf);
+    }
     if (!why) {   /* remember it */
         char dp[PATHN * 2], dd[PATHN * 2];
         ps_data_path(m, "downloads.txt", dp, sizeof dp);
@@ -637,7 +678,7 @@ static void ps_download(mgr_t *m) {
     else {
         char (*nd)[33] = realloc(s->done, (size_t)(s->ndone + 1) * 33);
         if (nd) { s->done = nd; snprintf(s->done[s->ndone++], 33, "%s", p.id); }
-        ps_say_locked(m, K_OK, "%s is in your %s presets%s.", p.name, p.plugin,
+        ps_say_locked(m, K_OK, "%s is in your %s presets%s%s.", p.name, p.plugin, mute ? ", without its preview" : "",
                       p.ntab ? " (reload your project if CTRL Giant is open, to see new tables)" : "");
     }
     pthread_mutex_unlock(&m->mu);
@@ -701,6 +742,7 @@ static void ps_preview(mgr_t *m) {
         }
         free(raw);
     }
+    if (pcm) ps_fill_preview(m, id, sk.buf, sk.len);
     free(sk.buf);
     pthread_mutex_lock(&s->pv_mu);
     int16_t *old = s->pcm;

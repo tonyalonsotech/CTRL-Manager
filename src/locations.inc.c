@@ -152,9 +152,9 @@ static void loc_text(const mgr_t *m, int which, char *b, size_t n) {
 
 
 /* ---- (1.2.7) the Default Plugin Skin (the ABOUT page): one skin for every CTRL plugin, kept in CTRL Manager Data/skin.txt ---- */
-#define DSKIN_N 4   /* (1.4.2, the user: + OGRE) */
-static const char *const DSKIN_NAME[DSKIN_N] = {"asheville", "beta", "manager", "ogre"};    /* = the plugins' Plugin Skins/<name>/ folders */
-static const char *const DSKIN_LABEL[DSKIN_N] = {"ASHEVILLE", "BETA", "MANAGER", "OGRE"};
+#define DSKIN_N 5   /* (1.4.2, the user: + OGRE; 1.6.3: + BRICK, 2026-12-11) */
+static const char *const DSKIN_NAME[DSKIN_N] = {"asheville", "beta", "manager", "ogre", "brick"};    /* = the plugins' Plugin Skins/<name>/ folders */
+static const char *const DSKIN_LABEL[DSKIN_N] = {"ASHEVILLE", "BETA", "MANAGER", "OGRE", "BRICK"};
 
 static void dskin_file(const mgr_t *m, char *b, size_t n) {
     snprintf(b, n, "%s/CTRL Manager Data/skin.txt", m->own_vst2[0] ? m->own_vst2 : m->work);

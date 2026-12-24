@@ -576,6 +576,35 @@ static int up_can_send(const struct up_state *u) {
     return u->name[0] && (!is_synth(u->plugin) || u->type >= 0) && !u->tab_err[0] && u->agree;
 }
 
+/* (2026-12-13, the user) a CTRL instrument's sound carries its tags (TITLE, ARTIST, TYPE: "title=..;artist=..;type=..;" in its state,
+ * "%XX" escaped; the instruments' src/engine/ctrl_tags.h): the form starts with its TITLE as the NAME (the website's letters, digits
+ * and spaces) and its TYPE, if it is one of PTYPES ("Piano": Key). The website writes its own values into the file it stores. */
+static void up_from_tags(struct up_state *u) {
+    char *text = xpl_text(u->xpl);
+    if (!text) return;
+    char title[160] = "", type[64] = "";
+    for (const char *p = strchr(text, ';'); p && *p; ) {
+        p++;
+        const char *eq = strchr(p, '='), *end = strchr(p, ';');
+        if (!end) end = p + strlen(p);
+        if (eq && eq < end) {
+            size_t kl = (size_t)(eq - p), vl = (size_t)(end - eq - 1);
+            char *d = kl == 5 && !strncmp(p, "title", 5) ? title : kl == 4 && !strncmp(p, "type", 4) ? type : NULL;
+            size_t cap = d == title ? sizeof title : sizeof type;
+            if (d && vl < cap) { memcpy(d, eq + 1, vl); d[vl] = 0; pct_unescape(d); }
+        }
+        p = *end ? end : NULL;
+    }
+    free(text);
+    if (title[0]) {
+        char nm[UP_NAME_MAX + 1];
+        name_from_file(title, nm, sizeof nm);
+        if (nm[0]) snprintf(u->name, sizeof u->name, "%s", nm);
+    }
+    if (!strcasecmp(type, "Piano")) snprintf(type, sizeof type, "Key");
+    for (int k = 0; k < NPTYPES; k++) if (!strcasecmp(type, PTYPES[k])) u->type = k;
+}
+
 static void up_choose_preset(mgr_t *m, int i) {   /* mu held */
     struct up_state *u = m->up;
     const uitem_t *it = &u->items[i];
@@ -583,6 +612,7 @@ static void up_choose_preset(mgr_t *m, int i) {   /* mu held */
     snprintf(u->plugin, sizeof u->plugin, "%s", it->sub);
     name_from_file(it->name, u->name, sizeof u->name);
     u->type = -1, u->agree = 0, u->have_pv = 0, u->tab_err[0] = 0, u->ntab = 0;
+    if (is_synth(u->plugin)) up_from_tags(u);   /* (2026-12-13) the preset's own TITLE and TYPE, if it has them */
     if (!strcmp(u->plugin, "CTRL Giant")) {
         u->ntab = xpl_tables(u->xpl, u->tab);
         if (u->ntab < 0) { u->ntab = 0; snprintf(u->tab_err, sizeof u->tab_err, "This preset's settings can't be read."); }

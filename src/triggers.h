@@ -99,6 +99,8 @@ static const char *const TRIGGERS[] = {
     "pk7_act",
     "pk8_act",
     "pk9_act",
+    "pl_next",
+    "pl_prev",
     "ps_next",
     "ps_prev",
     "ps_refresh",
@@ -206,4 +208,4 @@ static const char *const TRIGGERS[] = {
     "wt_up",
     "wt_write",
 };
-#define NTRIGGERS 204
+#define NTRIGGERS 206

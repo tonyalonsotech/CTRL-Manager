@@ -719,3 +719,10 @@ r10_rm_st
 r10_d3a
 r10_d3b
 r10_d3c
+pl_prev
+pl_next
+pl_prev_vis
+pl_next_vis
+pl_page
+pl_prev_fl
+pl_next_fl

@@ -2,7 +2,7 @@
   "name": "CTRL Manager",
   "vendor": "CTRL",
   "uid": "CtRm",
-  "version": 1600,
+  "version": 1700,
   "so": "ctrl_manager.so",
   "params": "params.json",
   "layout": "layout.conf",
