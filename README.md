@@ -9,12 +9,17 @@ Plugin documentation
 
 CTRL Manager lets you manage your CTRL plugin collection directly on your MPC. Install and update plugins, organize wavetables, download and upload presets, and manage shared plugin settings without using a computer. CTRL Manager also gives you access to beta plugins.
 
-[Download for Gen 2](https://tonyalonso.tech/wiki/plugins/download/CTRL-Manager-1.7.0-Gen2.zip)
+[Download for Gen 2](https://tonyalonso.tech/wiki/plugins/download/CTRL-Manager-1.8.0-Gen2.zip)
 
-[Download for Gen 1](https://tonyalonso.tech/wiki/plugins/download/CTRL-Manager-1.7.0-Gen1.zip)
+[Download for Gen 1](https://tonyalonso.tech/wiki/plugins/download/CTRL-Manager-1.8.0-Gen1.zip)
+
+[Download the CTRL Manager App](https://tonyalonso.tech/wiki/plugins/download/CTRL-Manager-Tile-1.1.0.zip) (MPC OS 3.11 or later, for Gen 1 and Gen 2)
+
+**The CTRL Manager Plugin is being replaced by the CTRL Manager App.** The App opens from the MPC main menu, over your open project. The plugin can add it for you: see [CTRL Manager App](#ctrl-manager-app).
 
 CTRL Manager version history:
 
+- **1.8.0:** Adds the CTRL Manager App to the MPC main menu (MPC OS 3.11 or later). The PRESETS page has a new look, lists the presets on your MPC as well as online, and can delete your own. Writing wavetables works with CTRL Giant 2.2.0, and a write that cannot finish leaves your lists as they were.
 - **1.7.0:** Eleven more plugins on the PLUGINS page: CTRL 1776, CTRL Brick, CTRL Deck, CTRL Deck Route, CTRL Deres, CTRL EQ, CTRL Lama, CTRL Peak, CTRL Space, CTRL Wave and CTRL Wide. The list now has pages, with released plugins first. A downloaded preset brings its audio preview. New preset types: Bell, Brass and Key. BRICK is a Default Skin choice.
 - **1.6.0:** CTRL Ultra on the PLUGINS page.
 - **1.5.0:** Public release.
@@ -46,8 +51,8 @@ Your device will restart to complete the installation.
 ### Option 2: Install Manually
 
 1. Download the ZIP archive that matches your MPC:
-   - [**Gen 2**](https://tonyalonso.tech/wiki/plugins/download/CTRL-Manager-1.7.0-Gen2.zip): MPC Live III, MPC One G2, MPC Key G2, MPC XL, and Akai Force G2.
-   - [**Gen 1**](https://tonyalonso.tech/wiki/plugins/download/CTRL-Manager-1.7.0-Gen1.zip): MPC Live, Live II, One, X, Key 61, Key 37, and the Akai Force.
+   - [**Gen 2**](https://tonyalonso.tech/wiki/plugins/download/CTRL-Manager-1.8.0-Gen2.zip): MPC Live III, MPC One G2, MPC Key G2, MPC XL, and Akai Force G2.
+   - [**Gen 1**](https://tonyalonso.tech/wiki/plugins/download/CTRL-Manager-1.8.0-Gen1.zip): MPC Live, Live II, One, X, Key 61, Key 37, and the Akai Force.
 2. Extract the ZIP archive. It contains one folder named **CTRL - VST - CTRL Manager**.
 3. Connect your MPC to your computer with a USB cable.
 4. Put your MPC into **Controller Mode**: Tap the Controller Mode button. If your project has unsaved changes, the MPC asks whether to save them first.
@@ -74,6 +79,51 @@ CTRL Manager is an instrument plugin, so it goes on a **plugin track**.
 
 ---
 
+## CTRL Manager App
+
+The CTRL Manager App does what the plugin does, without a plugin track. It opens from the MPC main menu, over your open project, and most plugins can be installed without restarting the MPC.
+
+**Note:** The App needs **MPC OS 3.11** or later. In Menu → Preferences → Enhancements, turn on **Enable Enhancements** and **Launchers**.
+
+### Install the App from CTRL Manager
+
+Your MPC must be connected to the internet.
+
+1. Open the CTRL Manager plugin. If the App is not on your MPC, it asks whether you would like to add it.
+2. Tap **YES**. Your project stays open and the MPC does not restart.
+3. Tap **OK** when the App is added.
+4. Open the MPC main menu. The App is on its last page.
+
+Tap **NOT NOW** to skip it. The plugin asks again the next time you open it, until the App is installed. You can also install, update or remove **CTRL Manager App** on the **PLUGINS** page.
+
+### Install the App Manually
+
+1. Download the [**CTRL Manager App**](https://tonyalonso.tech/wiki/plugins/download/CTRL-Manager-Tile-1.1.0.zip). The same ZIP is for Gen 1 and Gen 2.
+2. Extract the ZIP archive. It contains one folder named **Launchers**, with the **CTRL Manager** folder inside it.
+3. Put your MPC into **Controller Mode** and open the **MPC User** drive on your computer.
+4. Copy the **Launchers** folder to the root of the drive. If the drive already has one, copy the **CTRL Manager** folder into it.
+5. Safely eject the drive and tap **Standalone** on your MPC.
+
+### Using the App
+
+| Page | What it does |
+|---|---|
+| **PLUGINS** | Install, update and remove CTRL plugins. If the MPC is using a plugin, the App asks before it restarts the MPC. |
+| **PRESETS** | Browse, preview, download, delete and upload presets. The MPC's own sound is silent while a preview plays. |
+| **WAVETABLES** | Drag a wavetable to a new place or another list, or onto **DELETE**. Tap **WRITE** to apply your changes. |
+| **CREATOR** | Draw your own wavetables, import wavetables or samples, and export them. |
+| **UTILITY** | Update the App, choose file locations and the default skin, and sign out. |
+
+Tap the rotate button to turn the screen, and **EXIT** to return to your project.
+
+### Remove the App
+
+Tap **REMOVE** next to **CTRL Manager App** on the CTRL Manager plugin's **PLUGINS** page, or delete the App's folder from the **Launchers** folder on your drive. The folder is named **CTRL Manager**, or **ctrl-manager-app** if the Open MPC Plugin Manager installed it. If you have both, keep only one.
+
+Your plugins, presets and wavetables stay on your MPC.
+
+---
+
 ## How the Screen Works
 
 CTRL Manager has five pages.
@@ -97,34 +147,30 @@ CTRL Manager has five pages.
 
 The **PRESETS** page lets you browse and download presets for CTRL plugins.
 
+### LOCAL and ONLINE
+
+- **LOCAL:** the presets already on your MPC: your own, the ones you downloaded, and the ones that come with the plugins.
+- **ONLINE:** the presets on tonyalonso.tech. Tap **ONLINE** again to refresh the list, for example after uploading a preset.
+
 ### Filtering
 
 | Filter Type | Options |
 |---|---|
-| **Plugin:** | Installed Plugins, All Plugins, CTRL Giant, CTRL Hymn, CTRL Mini, CTRL Ogre |
-| **Type:** | All Types, Atmosphere, Bass, Bell, Brass, FX, Guitar, Hit, Key, Lead, Organ, Pad, Percussion, Pluck, Strings, Sweep, Synth, Vocal, Wind |
-| **Artist:** | All Artists, Specific Artist |
-| **Exclude Custom Wavetables:** | Exclude presets which do not use stock wavetables |
-
-### Refresh
-
-Tap **Refresh** to sync the available preset list.
-
-After uploading a preset, you may need to refresh the list to see how it appears.
+| **Plugin menu (top left):** | Installed Plugins, All Plugins, or one instrument |
+| **Type:** | All, Atmosphere, Bass, Bell, Brass, FX, Guitar, Hit, Key, Lead, Organ, Pad, Percussion, Pluck, Strings, Sweep, Synth, Vocal, Wind |
+| **Artist:** | All, or one artist |
+| **Exclude Custom Wavetables:** | On ONLINE: hides presets that do not use stock wavetables |
 
 ### Preset List
 
-| Column | Function |
+Scroll the list with your finger. Tap a column header to sort by it, and tap it again to reverse the order.
+
+| Item | Function |
 |---|---|
-| **Top Row:** | Tap a column header to sort the list. |
-| **Play Button:** | Plays an audio preview of the preset. |
-| **Preset:** | Preset name. |
-| **Artist:** | Artist who created the preset. |
-| **Plugin:** | Plugin the preset is for. |
-| **Type:** | Sound type. |
-| **Tables:** | Indicates whether the preset includes custom wavetables. |
-| **Released:** | Date the preset was uploaded. |
-| **Download:** | The button used to download the preset to your MPC. Its audio preview is saved with it. |
+| **Play button:** | Plays an audio preview of the preset. Tap it again to stop. |
+| **Title, Plugin, Artist, Type:** | The preset's name, the plugin it is for, who created it, and its sound type. |
+| **Arrow (ONLINE):** | Downloads the preset to your MPC, as the **DOWNLOAD** button at the bottom right does. Its audio preview and custom wavetables come with it. |
+| **Bin (LOCAL):** | Deletes one of your presets, after asking you first. Presets that come with a plugin cannot be deleted. |
 
 ---
 
@@ -256,7 +302,7 @@ Then tap **APPLY** in the top-right corner.
 
 ![Apply plugin changes in CTRL Manager](https://tonyalonso.tech/wiki/plugins/gfx/ctrlManager/manual/pluginsApply.png)
 
-You will be reminded to save your project because the MPC will restart.
+You will be reminded to save your project because the MPC will restart. If you are only installing or updating **CTRL Manager App**, the MPC does not restart.
 
 Tap **OK, RESTART**.
 

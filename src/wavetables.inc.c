@@ -5,7 +5,7 @@
  * presets use it). Lists stay packed: a table taken out moves the ones below it up. Nothing is written until
  * WRITE, which for the slots that changed does this: a moved table's WAV and pictures (in
  * CTRL Wavetables/Pictures/ and CTRL Giant's Plugin Skins/) go with it, an emptied slot loses its WAV and its Pictures/ copies and gets
- * CTRL Giant's EMPTY pictures back in Plugin Skins/, then names.txt, ids.txt and a new stamp.txt and Plugin Skins/user_stamp.txt.
+ * CTRL Giant's EMPTY pictures back in Plugin Skins/ (those it has), then names.txt, ids.txt and a new stamp.txt and Plugin Skins/user_stamp.txt.
  * RELOAD reads the lists again (dropping changes not written). WRITE refuses if stamp.txt changed since the lists were read (a
  * preset download or another program wrote meanwhile): RELOAD first.
  *
@@ -79,12 +79,19 @@ static void wt_load(mgr_t *m) {
             snprintf(w->id[s], sizeof w->id[s], "%s", sl->id[g][k]);
         }
     }
-    w->sel = -1, w->dirty = 0, w->confirm = 0;
-    if (why) wt_say_locked(m, K_ERR, "%s.", why);
+    w->sel = -1, w->dirty = !why && sl->fixed, w->confirm = 0;
+    if (!why && sl->fixed)
+        wt_say_locked(m, K_ERR, "An earlier WRITE stopped part way. The lists are put right here%s%s%s: check them, then tap WRITE.",
+                      sl->lost[0] ? "; " : "", sl->lost, sl->lost[0] ? "'s WAV is gone" : "");
+    else if (why) wt_say_locked(m, K_ERR, "%s.", why);
     else {
         int n = 0;
         for (int s = 0; s < WT_SLOTS; s++) n += wt_used(w, s);
+#ifdef CTRLM_TILE
+        wt_say_locked(m, K_OK, "%d table%s in CTRL Giant's user lists. Drag one to move it.", n, n == 1 ? "" : "s");
+#else
         wt_say_locked(m, K_OK, "%d table%s in CTRL Giant's user lists. Tap one to move or delete it.", n, n == 1 ? "" : "s");
+#endif
     }
     pthread_mutex_unlock(&m->mu);
     free(sl);
@@ -101,8 +108,6 @@ static void wt_reread(mgr_t *m) {
 /* ---- writing (the worker) ---- */
 
 static const char *const WT_PIC[3] = {"user_wt_U%d-%02d.png", "user_name_U%d-%02d_off.png", "user_name_U%d-%02d_on.png"};
-static const char *const WT_EMPTY[3] = {"user_wt_empty.png", "user_name_empty_off.png", "user_name_empty_on.png"};
-
 /* the files of slot s (pre "" or ".mv-"): its WAV, its three pictures in Pictures/ and in Plugin Skins/ */
 static void wt_files(const slots_t *sl, int s, const char *pre, char out[7][PATHN * 3]) {
     char base[64];
@@ -114,48 +119,48 @@ static void wt_files(const slots_t *sl, int s, const char *pre, char out[7][PATH
     }
 }
 
-static const char *wt_write_files(const slots_t *sl, const int *org) {
+/* Every rename made, so that a write that cannot be finished is taken back whole: the files and the lists always match. */
+typedef struct { int n; struct { char from[PATHN * 3], to[PATHN * 3]; } r[WT_SLOTS * 7 * 2]; } wt_undo_t;
+
+static int wt_mv(wt_undo_t *u, const char *from, const char *to) {   /* 0 moved, or no such file */
+    if (rename(from, to)) return errno != ENOENT;
+    snprintf(u->r[u->n].from, sizeof u->r[0].from, "%s", from);
+    snprintf(u->r[u->n++].to, sizeof u->r[0].to, "%s", to);
+    return 0;
+}
+static void wt_take_back(wt_undo_t *u) { while (u->n) { u->n--; rename(u->r[u->n].to, u->r[u->n].from); } }
+
+/* The files to their new slots; a deleted table's are kept under ".rm-" names until the lists are written (wt_drop_files()). The pictures
+ * go with their WAV; those of an emptied slot in Plugin Skins/ are write_slot_lists()'s. */
+static const char *wt_write_files(const slots_t *sl, const int *org, wt_undo_t *u) {
+    static const char *const NO = "a table couldn't be moved (is the drive full?). Nothing was changed";
     char a[7][PATHN * 3], b[7][PATHN * 3];
-    int keep[WT_SLOTS] = {0};
-    for (int s = 0; s < WT_SLOTS; s++) if (org[s] >= 0) keep[org[s]] = 1;
-    /* 1: every table that moves, to a temporary name; a table no slot keeps (deleted): its WAV and Pictures/ copies removed */
-    for (int o = 0; o < WT_SLOTS; o++) {
-        if (!slot_used(sl, o / 10, o % 10)) continue;
-        int moved = 0;
-        for (int s = 0; s < WT_SLOTS; s++) moved |= org[s] == o && s != o;
+    int to[WT_SLOTS];
+    for (int o = 0; o < WT_SLOTS; o++) to[o] = -1;
+    for (int s = 0; s < WT_SLOTS; s++) if (org[s] >= 0) to[org[s]] = s;
+    for (int o = 0; o < WT_SLOTS; o++) {   /* 1: every table that moves or goes, out of the way */
+        if (!slot_used(sl, o / 10, o % 10) || to[o] == o) continue;
         wt_files(sl, o, "", a);
-        if (!keep[o]) {
-            for (int i = 0; i < 4; i++) unlink(a[i]);
-            continue;
-        }
-        if (!moved) continue;
-        wt_files(sl, o, ".mv-", b);
-        for (int i = 0; i < 7; i++) if (rename(a[i], b[i]) && errno != ENOENT) return "a table couldn't be moved (is the drive full?)";
+        wt_files(sl, o, to[o] < 0 ? ".rm-" : ".mv-", b);
+        for (int i = 0; i < (to[o] < 0 ? 4 : 7); i++) if (wt_mv(u, a[i], b[i])) return NO;
     }
-    /* 2: from the temporary names to their new slots */
-    for (int s = 0; s < WT_SLOTS; s++) {
+    for (int s = 0; s < WT_SLOTS; s++) {   /* 2: to their new slots */
         if (org[s] < 0 || org[s] == s) continue;
         wt_files(sl, org[s], ".mv-", a);
         wt_files(sl, s, "", b);
-        for (int i = 0; i < 7; i++) if (rename(a[i], b[i]) && errno != ENOENT) return "a table couldn't be moved (is the drive full?)";
-    }
-    /* 3: a slot left empty: no WAV, no Pictures/ copies, CTRL Giant's EMPTY pictures in Plugin Skins/ */
-    for (int s = 0; s < WT_SLOTS; s++) {
-        if (org[s] >= 0 || !slot_used(sl, s / 10, s % 10)) continue;   /* (filled now, or empty before) */
-        wt_files(sl, s, "", a);
-        for (int i = 0; i < 4; i++) unlink(a[i]);
-        for (int i = 0; i < 3; i++) {
-            char from[PATHN * 3];
-            snprintf(from, sizeof from, "%s/Plugin Skins/%s", sl->giant, WT_EMPTY[i]);
-            if (copy_file(from, a[4 + i])) return "an empty slot's picture couldn't be written";
-        }
+        for (int i = 0; i < 7; i++) if (wt_mv(u, a[i], b[i])) return NO;
     }
     return NULL;
+}
+static void wt_drop_files(const slots_t *sl) {
+    char a[7][PATHN * 3];
+    for (int s = 0; s < WT_SLOTS; s++) { wt_files(sl, s, ".rm-", a); for (int i = 0; i < 4; i++) unlink(a[i]); }
 }
 
 static void wt_write(mgr_t *m) {
     slots_t *sl = calloc(1, sizeof *sl), *was = calloc(1, sizeof *was);
-    if (!sl || !was) { free(sl); free(was); return; }
+    wt_undo_t *undo = calloc(1, sizeof *undo);
+    if (!sl || !was || !undo) { free(sl); free(was); free(undo); return; }
     int org[WT_SLOTS];
     char stamp[40], p[PATHN * 3];
     pthread_mutex_lock(&m->mu);
@@ -175,8 +180,17 @@ static void wt_write(mgr_t *m) {
     char *now = slurp(p, 64, NULL), cur[40] = "";
     if (now) { snprintf(cur, sizeof cur, "%.*s", (int)strcspn(now, "\r\n"), now); free(now); }
     if (strcmp(cur, stamp)) why = "the tables on the MPC changed since they were read (a download, or Wavetable Manager): tap RELOAD";
-    if (!why) why = wt_write_files(was, org);
-    if (!why) why = write_slot_lists(sl);
+    if (!why) why = wt_write_files(was, org, undo);
+    if (!why) {
+        why = write_slot_lists(sl);
+        if (!why) wt_drop_files(was);
+    }
+    if (why) {   /* the files back where they were, and the lists that say so */
+        int back = undo->n;
+        wt_take_back(undo);
+        if (back) write_slot_lists(was);
+    }
+    free(undo);
     logf_(m, "wavetables written: %s", why ? why : "OK");
     if (why) {
         pthread_mutex_lock(&m->mu);

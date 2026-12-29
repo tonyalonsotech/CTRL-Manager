@@ -80,12 +80,16 @@ struct ps_state {
     char pv_id[33], pv_loading[33];
 };
 
+static void bp_status(mgr_t *m, int kind, const char *s);   /* (bpage.inc.c) the page in CTRL Giant's style */
+static void bp_catalog(mgr_t *m);
+
 static void ps_say_locked(mgr_t *m, int kind, const char *fmt, ...) {
     va_list ap;
     va_start(ap, fmt);
     vsnprintf(m->ps->status, sizeof m->ps->status, fmt, ap);
     va_end(ap);
     m->ps->kind = kind;
+    bp_status(m, kind, m->ps->status);
     bump(m);
 }
 static void ps_say(mgr_t *m, int kind, const char *fmt, ...) {
@@ -307,6 +311,7 @@ static int ps_cmp(const void *pa, const void *pb, void *ud) {
 /* the rows: filtered, sorted (mu held) */
 static void ps_build(mgr_t *m) {
     struct ps_state *s = m->ps;
+    bp_catalog(m);
     free(s->view);
     s->view = malloc(sizeof(int) * (size_t)(s->npre ? s->npre : 1));
     s->nview = 0;
@@ -378,7 +383,56 @@ static void ps_refresh(mgr_t *m) {
 typedef struct {
     char vst2[PATHN], giant[PATHN * 2], user[PATHN * 2], look[17];
     char id[3][10][17], name[3][10][40];
+    int fixed;                  /* the lists did not match the WAVs: put right here, not on the drive yet */
+    char lost[40];              /* the name of a listed table whose WAV is gone */
 } slots_t;
+
+/* A write that stopped part way (CTRL Manager 1.7.0 and earlier, with a CTRL Giant that has no EMPTY table picture: 2.2.0) left the
+ * WAVs moved and the lists as they were. A table's ID is its WAV's, so the lists are made again from the WAVs that are there. */
+static void slots_match(slots_t *sl) {
+    static const char *const W = "%s/U%d-%02d.wav";
+    slots_t *was = NULL;
+    char p[PATHN * 3];
+    int have[30], bad = 0;
+    for (int s = 0; s < 30; s++) {
+        snprintf(p, sizeof p, W, sl->user, s / 10 + 1, s % 10 + 1);
+        have[s] = is_file(p);
+        bad |= have[s] != (sl->name[s / 10][s % 10][0] || sl->id[s / 10][s % 10][0]);
+    }
+    if (!bad || !(was = malloc(sizeof *was))) return;
+    *was = *sl;
+    int found[30] = {0}, moved = 0;
+    char now[30][17] = {{0}};
+    for (int s = 0; s < 30; s++) {
+        size_t n;
+        snprintf(p, sizeof p, W, sl->user, s / 10 + 1, s % 10 + 1);
+        char *b = have[s] ? slurp(p, 16u << 20, &n) : NULL;
+        if (have[s] && !b) { free(was); return; }   /* not readable now: nothing is guessed */
+        if (b) sha256_id16(b, n, now[s]);
+        free(b);
+        for (int o = 0; o < 30 && now[s][0]; o++) if (!strcmp(was->id[o / 10][o % 10], now[s])) found[o] = 1;
+        const char *id = was->id[s / 10][s % 10];
+        moved |= have[s] && (id[0] ? strcmp(id, now[s]) != 0 : !was->name[s / 10][s % 10][0]);
+    }
+    if (!moved) { free(was); return; }   /* (only a WAV someone took away: the lists stay as they are) */
+    for (int s = 0; s < 30; s++) {
+        char *nm = sl->name[s / 10][s % 10], *id = sl->id[s / 10][s % 10];
+        nm[0] = id[0] = 0;
+        if (!have[s]) continue;
+        int o = -1;
+        for (int i = 29; i >= 0; i--) if (!strcmp(was->id[i / 10][i % 10], now[s])) o = i;
+        if (!strcmp(was->id[s / 10][s % 10], now[s])) o = s;
+        if (o < 0 && !found[s] && was->name[s / 10][s % 10][0]) { o = s; found[s] = 1; }   /* (a table of its own slot, with no ID or changed) */
+        snprintf(nm, 40, "%s", o >= 0 && was->name[o / 10][o % 10][0] ? was->name[o / 10][o % 10] : "Recovered");
+        snprintf(id, 17, "%s", now[s]);
+    }
+    sl->fixed = 1;
+    for (int o = 29; o >= 0; o--) {
+        const char *nm = was->name[o / 10][o % 10];
+        if (!found[o] && (nm[0] || was->id[o / 10][o % 10][0])) snprintf(sl->lost, sizeof sl->lost, "%s", nm[0] ? nm : "A table");
+    }
+    free(was);
+}
 
 static const char *giant_slots(const mgr_t *m, slots_t *sl) {
     const inst_t *g = ps_inst(m->ps, "CTRL Giant");
@@ -413,6 +467,7 @@ static const char *giant_slots(const mgr_t *m, slots_t *sl) {
         }
         free(b);
     }
+    slots_match(sl);
     return NULL;
 }
 
@@ -537,6 +592,7 @@ static const char *write_slot_lists(const slots_t *sl) {
             snprintf(from, sizeof from, "%s/Pictures/%s", sl->user, name);
             if (!is_file(from)) snprintf(from, sizeof from, "%s/Plugin Skins/%s", sl->giant, KIND[k][1]);
             snprintf(to, sizeof to, "%s/Plugin Skins/%s", sl->giant, name);
+            if (!k && !is_file(from)) { unlink(to); continue; }   /* (CTRL Giant 2.2.0 draws the tables itself: no EMPTY table picture) */
             if (copy_file(from, to)) bad = 1;
         }
     snprintf(p, sizeof p, "%s/Plugin Skins/user_stamp.txt", sl->giant);
@@ -687,6 +743,53 @@ static void ps_download(mgr_t *m) {
 
 /* ---- previews ---- */
 
+static int16_t *mp3_pcm(const char *buf, size_t len, long *frames) {   /* 44.1 kHz stereo, PV_MAX_SECS at most (malloc'ed) */
+    int16_t *pcm = NULL;
+    long cap = 0;
+    mp3dec_t d;
+    mp3dec_frame_info_t info;
+    static int16_t fr[MINIMP3_MAX_SAMPLES_PER_FRAME];
+    mp3dec_init(&d);
+    size_t off = 0;
+    int hz = 0;
+    int16_t *raw = NULL;
+    long rn = 0, rcap = 0;
+    while (off < len) {
+        int ns = mp3dec_decode_frame(&d, (const uint8_t *)buf + off, (int)(len - off), fr, &info);
+        if (!info.frame_bytes) break;
+        off += (size_t)info.frame_bytes;
+        if (ns <= 0) continue;
+        if (!hz) hz = info.hz;
+        if (rn + ns > (long)PV_MAX_SECS * (hz ? hz : 44100)) break;
+        if (rn + ns > rcap) {
+            rcap = (rn + ns) * 2;
+            int16_t *nr = realloc(raw, (size_t)rcap * 2 * sizeof(int16_t));
+            if (!nr) break;
+            raw = nr;
+        }
+        for (int i = 0; i < ns; i++) {
+            raw[2 * (rn + i)] = fr[i * info.channels];
+            raw[2 * (rn + i) + 1] = fr[i * info.channels + (info.channels > 1)];
+        }
+        rn += ns;
+    }
+    if (rn && hz > 0) {   /* to 44.1 kHz (linear) */
+        cap = (long)((double)rn * 44100 / hz) + 1;
+        pcm = malloc((size_t)cap * 2 * sizeof(int16_t));
+        for (long i = 0; pcm && i < cap; i++) {
+            double x = (double)i * hz / 44100;
+            long a = (long)x;
+            double t = x - a;
+            if (a >= rn - 1) { a = rn - 1; t = 0; }
+            for (int c = 0; c < 2; c++)
+                pcm[2 * i + c] = (int16_t)lrint(raw[2 * a + c] * (1 - t) + (a + 1 < rn ? raw[2 * (a + 1) + c] : 0) * t);
+        }
+        *frames = pcm ? cap : 0;
+    }
+    free(raw);
+    return pcm;
+}
+
 static void ps_preview(mgr_t *m) {
     struct ps_state *s = m->ps;
     char id[33], url[PATHN * 2];
@@ -697,51 +800,8 @@ static void ps_preview(mgr_t *m) {
     pthread_mutex_unlock(&m->mu);
     snprintf(url, sizeof url, "%splugins/presets/api/file.php?kind=preview&id=%s", m->site, id);
     sink_t sk = {0};
-    int16_t *pcm = NULL;
-    long frames = 0, cap = 0;
-    if (fetch(m, url, &sk, NULL, 0, 1) == 0 && sk.buf && sk.len <= PV_MAX_BYTES) {
-        mp3dec_t d;
-        mp3dec_frame_info_t info;
-        static int16_t fr[MINIMP3_MAX_SAMPLES_PER_FRAME];
-        mp3dec_init(&d);
-        size_t off = 0;
-        int hz = 0;
-        int16_t *raw = NULL;
-        long rn = 0, rcap = 0;
-        while (off < sk.len) {
-            int ns = mp3dec_decode_frame(&d, (const uint8_t *)sk.buf + off, (int)(sk.len - off), fr, &info);
-            if (!info.frame_bytes) break;
-            off += (size_t)info.frame_bytes;
-            if (ns <= 0) continue;
-            if (!hz) hz = info.hz;
-            if (rn + ns > (long)PV_MAX_SECS * (hz ? hz : 44100)) break;
-            if (rn + ns > rcap) {
-                rcap = (rn + ns) * 2;
-                int16_t *nr = realloc(raw, (size_t)rcap * 2 * sizeof(int16_t));
-                if (!nr) break;
-                raw = nr;
-            }
-            for (int i = 0; i < ns; i++) {
-                raw[2 * (rn + i)] = fr[i * info.channels];
-                raw[2 * (rn + i) + 1] = fr[i * info.channels + (info.channels > 1)];
-            }
-            rn += ns;
-        }
-        if (rn && hz > 0) {   /* to 44.1 kHz (linear) */
-            cap = (long)((double)rn * 44100 / hz) + 1;
-            pcm = malloc((size_t)cap * 2 * sizeof(int16_t));
-            for (long i = 0; pcm && i < cap; i++) {
-                double x = (double)i * hz / 44100;
-                long a = (long)x;
-                double t = x - a;
-                if (a >= rn - 1) { a = rn - 1; t = 0; }
-                for (int c = 0; c < 2; c++)
-                    pcm[2 * i + c] = (int16_t)lrint(raw[2 * a + c] * (1 - t) + (a + 1 < rn ? raw[2 * (a + 1) + c] : 0) * t);
-            }
-            frames = pcm ? cap : 0;
-        }
-        free(raw);
-    }
+    long frames = 0;
+    int16_t *pcm = fetch(m, url, &sk, NULL, 0, 1) == 0 && sk.buf && sk.len <= PV_MAX_BYTES ? mp3_pcm(sk.buf, sk.len, &frames) : NULL;
     if (pcm) ps_fill_preview(m, id, sk.buf, sk.len);
     free(sk.buf);
     pthread_mutex_lock(&s->pv_mu);

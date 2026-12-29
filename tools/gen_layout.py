@@ -108,6 +108,7 @@ ICON_SRC = {"giant": "CTRL Giant/docs/preview.png", "mixbus": "CTRL MixBus/docs/
             "wide": "CTRL Wide/docs/preview.png",
             "peak": "CTRL Peak/docs/preview.png", "deck": "CTRL Deck/docs/preview.png",   # (1.7.0)
             "deckroute": "CTRL Deck Route/docs/preview.png",
+            "tile": "CTRL Manager/docs/preview.png",                  # (1.7.4, the user) the launcher tile: CTRL Manager's own picture
             "manager": "CTRL Manager/docs/preview.png"}                 # (1.2.9)
 ICON_TEXT = {"generic": "CTRL"}   # placeholders: a bordered box with the name
 
@@ -226,6 +227,23 @@ def pictures():
     text_on(dlg, "APPLY CHANGES", P.TEXT, 26, cy=44, spacing=2)
     text_on(dlg, "Save your project first. MPC will restart.", P.YELLOW, 20, "SemiBold", 0.5, cy=DLG_H - 110)
     A["dlg_panel"] = dlg
+    dlg = rounded(DLG_W, DLG_H, P.PANEL, P.PURPLE, 2, r=12)   # (1.7.3) only the launcher tile
+    text_on(dlg, "APPLY CHANGES", P.TEXT, 26, cy=44, spacing=2)
+    text_on(dlg, "Your project stays open. MPC does not restart.", P.YELLOW, 20, "SemiBold", 0.5, cy=DLG_H - 110)
+    A["dlg_panel_live"] = dlg
+    dlg = rounded(DLG_W, DLG_H, P.PANEL, P.PURPLE, 2, r=12)   # (1.7.5, the user's words) the first run asks about the launcher tile
+    for t, y in (("The CTRL Manager Plugin is being", 110), ("replaced by the CTRL Manager App.", 152),
+                 ("Would you like to add the CTRL Manager App", 238), ("to the MPC main menu?", 280)):
+        text_on(dlg, t, P.TEXT, 30, "SemiBold", 0.5, cy=y)
+    A["dlg_panel_ask"] = dlg
+    dlg = rounded(DLG_W, DLG_H, P.PANEL, P.PURPLE, 2, r=12)   # (1.7.6) after YES: how it goes (c_l1..5)
+    text_on(dlg, "CTRL MANAGER APP", P.TEXT, 26, cy=44, spacing=2)
+    A["dlg_panel_msg"] = dlg
+    for k, w, t, c, ink in (("yes", 240, "YES", (P.BTN_ON, P.BTN_PRESS), P.BTN_ON_TEXT), ("notnow", 200, "NOT NOW", (P.BTN_OFF, P.BTN_PRESS), P.TEXT)):
+        A["dlg_" + k] = button(w, 52, t, c[0], ink)
+        A["dlg_" + k + "_on"] = button(w, 52, t, c[1], ink)
+    A["dlg_ok_live"] = button(240, 52, "OK", P.BTN_ON, P.BTN_ON_TEXT)
+    A["dlg_ok_live_on"] = button(240, 52, "OK", P.BTN_PRESS, P.BTN_ON_TEXT)
     A["dlg_cancel"] = button(200, 52, "CANCEL", P.BTN_OFF, P.TEXT)
     A["dlg_cancel_on"] = button(200, 52, "CANCEL", P.BTN_PRESS, P.TEXT)
     A["dlg_ok"] = button(240, 52, "OK, RESTART", P.BTN_ON, P.BTN_ON_TEXT)
@@ -333,6 +351,7 @@ def wavetables_page():
     by = DLG_Y + DLG_H - 50
     L.append(btn(640 - 130, by, 200, 52, "wt_c_cancel", "dlg_cancel", "wt_confirm:on", "dlg_cancel_on"))
     L.append(btn(640 + 120, by, 240, 52, "wt_c_ok", "wt_del_ok", "wt_confirm:on", "wt_del_ok_on"))
+    L += ask_lines()
     L.append('qlinks "WAVETABLES" = -')
     return L
 
@@ -433,12 +452,11 @@ def triangle(w, h, colour, up):
 
 def preset_pictures():
     A = {}
-    # the page: column headings, as the PLUGINS page's
+    # (1.7.2) the page: the live page's empty panels (tools/gen_page_art.py), the marker strips
     bg = page_bg()
-    hy = PS_HEAD_CY - Y0
-    for txt, _, x, _ in HEAD_X:
-        heading_text(bg, txt, x, hy)
-    ImageDraw.Draw(bg).line([(ROW_X, hy + 14), (ROW_X + ROW_W, hy + 14)], fill=rgba(P.BORDER), width=1)
+    bg.paste(Image.open(os.path.join(ROOT, ART, "src", "preset_page.png")).convert(bg.mode), LIVE_BOX[:2])
+    A["tag_a"], A["tag_b"] = tag_strip(False), tag_strip(True)
+    A["tag_wa"], A["tag_wb"] = tag_strip(False, "Watch"), tag_strip(True, "Watch")
     A["bg_presets"] = bg
     A["prow"] = rounded(ROW_W, PS_ROW_H, P.PANEL, P.BORDER, 1)
     # a filter field: a dark box with a caret
@@ -521,7 +539,12 @@ def icons():
         if not os.path.exists(src):
             A["icon_" + key] = None
             continue
-        im = Image.open(src).convert("RGBA").resize((ICON_W * SS, ICON_H * SS), Image.LANCZOS)
+        im = Image.open(src).convert("RGBA")
+        if im.width < im.height * 1.5:                        # (1.7.3) a square one: in the middle, not stretched
+            sq = Image.new("RGBA", (round(im.height * ICON_W / ICON_H), im.height))
+            sq.paste(im, ((sq.width - im.width) // 2, 0))
+            im = sq
+        im = im.resize((ICON_W * SS, ICON_H * SS), Image.LANCZOS)
         mask = Image.new("L", im.size, 0)
         ImageDraw.Draw(mask).rounded_rectangle([0, 0, im.width - 1, im.height - 1], 6 * SS, fill=255)
         im.putalpha(mask)
@@ -671,12 +694,17 @@ def build():
     L.append(btn(810, PS_FOOT_CY, 56, 40, "pl_next", "nav_next", "pl_next_vis:on", "nav_next_on"))
     # the APPLY dialog, over everything (the engine blanks the rows and the top bar while it is open)
     L.append(btn(W // 2, Y0 + H // 2, W, H, "noop", "dim", "confirm:on"))
-    L.append(btn(DLG_X + DLG_W // 2, DLG_Y + DLG_H // 2, DLG_W, DLG_H, "noop", "dlg_panel", "confirm:on"))
+    L.append(btn(DLG_X + DLG_W // 2, DLG_Y + DLG_H // 2, DLG_W, DLG_H, "noop", "dlg_panel", "c_live:restart"))
+    L.append(btn(DLG_X + DLG_W // 2, DLG_Y + DLG_H // 2, DLG_W, DLG_H, "noop", "dlg_panel_live", "c_live:live"))
+    L += ask_panels()
     for i in range(1, G.CONFIRM_LINES + 1):
         L.append(readout(640, DLG_LINE_CY0 + DLG_LINE_PITCH * (i - 1), 700, 34, "c_l%d" % i, 28, P.TEXT, align="center", when="confirm:on"))
     by = DLG_Y + DLG_H - 50
-    L.append(btn(640 - 130, by, 200, 52, "confirm_cancel", "dlg_cancel", "confirm:on", "dlg_cancel_on"))
-    L.append(btn(640 + 120, by, 240, 52, "confirm_ok", "dlg_ok", "confirm:on", "dlg_ok_on"))
+    for st in ("restart", "live"):
+        L.append(btn(640 - 130, by, 200, 52, "confirm_cancel", "dlg_cancel", "c_live:" + st, "dlg_cancel_on"))
+    L.append(btn(640 + 120, by, 240, 52, "confirm_ok", "dlg_ok", "c_live:restart", "dlg_ok_on"))
+    L.append(btn(640 + 120, by, 240, 52, "confirm_ok", "dlg_ok_live", "c_live:live", "dlg_ok_live_on"))
+    L += ask_buttons() + watch_strips()
     L.append('qlinks "PLUGINS" = -')
 
 
@@ -690,61 +718,78 @@ def build():
     L.append(readout(ABOUT_PATH_X + ABOUT_PATH_W // 2, ABOUT_SKIN_CY, ABOUT_PATH_W, 30, "dskin_txt", ABOUT_VALUE_PX, P.TEXT))
     L.append(readout(640, ABOUT_SKIN_MSG_CY, ABOUT_BOX_W, 26, "dskin_msg", 18, P.MUTED, align="center"))
     L.append(btn(ABOUT_CHG_CX, ABOUT_SKIN_CY, ABOUT_CHG_W, ABOUT_CHG_H, "dskin_btn", "loc_change", None, "loc_change_on"))
-    L += picker_lines()
+    L += picker_lines() + ask_lines()
     L.append('qlinks "UTILITY" = -')
     return "\n".join(L) + "\n"
 
 
+ASK_LINES = 5
+
+
+def ask_panels():
+    """(1.7.5) the question about the launcher tile, and (1.7.6) how adding it goes"""
+    return [btn(DLG_X + DLG_W // 2, DLG_Y + DLG_H // 2, DLG_W, DLG_H, "noop", "dlg_panel_" + st, "c_live:" + st) for st in ("ask", "msg")]
+
+
+def ask_buttons():
+    by = DLG_Y + DLG_H - 50
+    return [btn(640 - 130, by, 200, 52, "confirm_cancel", "dlg_notnow", "c_live:ask", "dlg_notnow_on"),
+            btn(640 + 120, by, 240, 52, "confirm_ok", "dlg_yes", "c_live:ask", "dlg_yes_on"),
+            btn(640, by, 240, 52, "confirm_cancel", "dlg_ok_live", "c_live:msg", "dlg_ok_live_on")]
+
+
+def watch_strips():
+    """(1.7.6) the marker strips of a tab the plugin doesn't paint: they only tell it that its screen is open (src/live/live_theme.h kWatch*).
+    Last on the page, so no dialog covers them"""
+    T, x, y = LIVE, LIVE["kWatchX"], LIVE["kWatchY"] + Y0
+    return ["meter cx=%d cy=%d w=%d h=%d key=tag strip=%s/tag_w%s.png frames=64" % (tx + T["kTagW"] // 2, ty + T["kTagH"] // 2, T["kTagW"], T["kTagH"], ART, t)
+            for t, tx, ty in (("a", x + T["kTagAX"], y + T["kTagAY"]), ("b", x + T["kWatchW"] - T["kTagBDX"], y + T["kWatchH"] - T["kTagBDY"]))]
+
+
+def ask_lines():
+    """(1.7.6, the user: at once, on whichever tab shows, every time the plugin opens) all of it, for a tab without the APPLY dialog"""
+    L = [btn(W // 2, Y0 + H // 2, W, H, "noop", "dim", "c_live:" + st) for st in ("ask", "msg")] + ask_panels()
+    L += [readout(640, DLG_LINE_CY0 + DLG_LINE_PITCH * (i - 1), 700, 34, "c_l%d" % i, 28, P.TEXT, align="center", when="c_live:msg") for i in range(1, ASK_LINES + 1)]
+    return L + ask_buttons() + watch_strips()
+
+
+def live_numbers():
+    """the plain numbers of src/live/live_theme.h: where the live page and its marker strips stand, their colours"""
+    t = open(os.path.join(ROOT, "src", "live", "live_theme.h"), encoding="utf-8").read()
+    return {k: int(v, 0) for k, v in re.findall(r"constexpr (?:int|uint32_t) (k\w+) = (\w+);", t)}
+
+
+LIVE = live_numbers()
+LIVE_BOX = tuple(LIVE["kPreset" + k] for k in "XYWH")
+# MPC's touch pad over the live page (tools/skin_post.py touch_pad(); its touches: src/bpage.inc.c bp_set())
+TOUCH_PAD = {"page": "PRESETS", "box": LIVE_BOX, "x": "pr_tx", "y": "pr_ty"}
+
+
+def tag_strip(reversed_, name="Preset"):
+    """a marker strip: 64 frames, frame n = instance n (src/live/overlay.cpp decodeTag())"""
+    T, rgb = LIVE, lambda v: ((v >> 16) & 255, (v >> 8) & 255, v & 255)
+    cell, w, h = T["kTagCell"], T["kTagW"], T["kTagH"]
+    bit1, bit0 = ("kTagBit1", "kTagBit0") if name == "Preset" else ("kWatchBit1", "kWatchBit0")
+    sw = [rgb(T["k%sSw%d" % (name, i)]) for i in range(4)]
+    out = Image.new("RGB", (w, h * 64))
+    d = ImageDraw.Draw(out)
+    for n in range(64):
+        bits = [(n >> (5 - i)) & 1 for i in range(6)]
+        cells = (sw[::-1] if reversed_ else sw) + [rgb(T[bit1] if b else T[bit0]) for b in bits + [sum(bits) & 1]] + [sw[3 if reversed_ else 0]]
+        for k, c in enumerate(cells):
+            d.rectangle((k * cell, n * h, k * cell + cell - 1, n * h + h - 1), fill=c)
+    return out
+
+
 def presets_page():
-    """The PRESETS page: status and REFRESH, the filter bar, sortable headings, PS_ROWS rows, pages; the picker
-    (plugin, type, artist) over everything. The engine blanks the page under the picker (and under the PLUGINS dialog)."""
+    """(1.7.2, the user) the PRESETS page in CTRL Giant's style: the plugin draws it over MPC's screen (src/live/, src/bpage_draw.h) and
+    takes its touches from one pad over it (src/bpage.inc.c). MPC's own page is its empty panels and the two marker strips."""
+    x, y, w, h = LIVE_BOX
+    T = LIVE
     L = ["[tab PRESETS]", art("bg_presets", 0, Y0, W, H)]
-    L.append(readout(374, PS_STATUS_CY, 700, 32, "ps_status", 26, P.TEXT, when="ps_kind:ok"))
-    L.append(readout(374, PS_STATUS_CY, 700, 32, "ps_status_err", 26, P.ERROR, when="ps_kind:err"))
-    L.append(btn(1186, PS_STATUS_CY, 140, TOPBTN_H, "ps_refresh", "top_refresh", "ps_bar:on", "top_refresh_on"))
-    for key, cx in FIELDS:
-        L.append(btn(cx, PS_BAR_CY, FIELD_W, FIELD_H, "f_%s_btn" % key, "field", "ps_bar:on", "field_on",
-                     text=("f_%s_txt" % key, 24, P.TEXT, "left")))
-    L.append(btn(EXCL_CX, PS_BAR_CY, EXCL_W, FIELD_H, "excl_btn", "excl_off", "excl:off", "excl_press"))
-    L.append(btn(EXCL_CX, PS_BAR_CY, EXCL_W, FIELD_H, "excl_btn", "excl_on", "excl:on", "excl_press"))
-    # headings: tap to sort (again to reverse), the arrow after the heading's text
-    tmp = Image.new("RGBA", (10, 10))
-    for txt, key, x0, x1 in HEAD_X:
-        end = heading_text(tmp, txt, x0, 0)
-        L.append(btn((x0 + x1 - 8) // 2, PS_HEAD_CY, x1 - x0 - 8, 32, "s_" + key, "hit", "ps_bar:on"))
-        L.append(art("arr_up", round(end) + 6, PS_HEAD_CY - 4, 12, 8, "h_%s:up" % key))
-        L.append(art("arr_down", round(end) + 6, PS_HEAD_CY - 4, 12, 8, "h_%s:down" % key))
-    for r in range(1, G.PS_ROWS + 1):
-        k = "p%d_" % r
-        t = PS_ROW_TOP + PS_ROW_PITCH * (r - 1)
-        c = t + PS_ROW_H // 2
-        L.append(art("prow", ROW_X, t, ROW_W, PS_ROW_H, k + "vis:on"))
-        L.append(btn(PCOL["pv"], c, 40, 40, k + "pvbtn", "pv_play", k + "pv:play", "pv_play_on"))
-        L.append(btn(PCOL["pv"], c, 40, 40, k + "pvbtn", "pv_stop", k + "pv:stop"))
-        L.append(art("pv_loading", PCOL["pv"] - 20, c - 20, 40, 40, k + "pv:loading"))
-        nx, nw = PCOL["name"]
-        L.append(readout(nx + nw // 2, c, nw, 34, k + "name", 30, P.TEXT, weight="bold"))
-        ax, aw = PCOL["artist"]
-        L.append(readout(ax + aw // 2, c, aw, 30, k + "artist", 25, P.TEXT))
-        for ic in G.ICONS[1:]:
-            L.append(art("icon_%s_s" % ic, PCOL["icon"], c - SICON_H // 2, SICON_W, SICON_H, "%sicon:%s" % (k, ic)))
-        px, pw = PCOL["plugin"]
-        L.append(readout(px + pw // 2, c, pw, 30, k + "plugin", 23, P.MUTED))
-        tx, tw = PCOL["type"]
-        L.append(readout(tx + tw // 2, c, tw, 30, k + "type", 24, P.TEXT))
-        for n in (1, 2, 3):
-            L.append(art("tabs_%d" % n, PCOL["tabs"], c - 14, 64, 28, "%stabs:t%d" % (k, n)))
-        rx, rw = PCOL["rel"]
-        L.append(readout(rx + rw // 2, c, rw, 30, k + "rel", 23, P.MUTED))
-        bx, bw = PCOL["btn"]
-        for st, img, on in (("download", "pb_download", "pb_download_on"), ("downloaded", "pb_downloaded", None),
-                            ("not_installed", "pb_notinst", None), ("needs_giant", "pb_needgiant", None),
-                            ("tables_missing", "pb_missing", None), ("busy", "pb_busy", None)):
-            L.append(btn(bx, c, bw, 40, k + "act" if on else "noop", img, "%sstate:%s" % (k, st), on))
-    L.append(readout(640, PS_FOOT_CY, 260, 30, "ps_page", 24, P.MUTED, align="center"))
-    L.append(btn(470, PS_FOOT_CY, 56, 40, "ps_prev", "nav_prev", "ps_prev_vis:on", "nav_prev_on"))
-    L.append(btn(810, PS_FOOT_CY, 56, 40, "ps_next", "nav_next", "ps_next_vis:on", "nav_next_on"))
-    L += picker_lines()
+    for t, tx, ty in (("a", x + T["kTagAX"], y + T["kTagAY"]), ("b", x + w - T["kTagBDX"], y + h - T["kTagBDY"])):
+        L.append("meter cx=%d cy=%d w=%d h=%d key=tag strip=%s/tag_%s.png frames=64" % (tx + T["kTagW"] // 2, ty + Y0 + T["kTagH"] // 2,
+                                                                                     T["kTagW"], T["kTagH"], ART, t))
     L.append('qlinks "PRESETS" = -')
     return L
 
@@ -809,6 +854,7 @@ def account_page():
     L += upload_lines()
     L += picker_lines()
     L += keyboard_lines()
+    L += ask_lines()
     L.append('qlinks "UPLOAD" = -')
     return L
 
@@ -902,7 +948,7 @@ def css():
             ".box { stroke: none; rx: %dpx; ry: %dpx; }\n") % (P.TEXT, P.BTN_RADIUS, P.BTN_RADIUS)
 
 
-OVERLAY_TEXT = ("pick:on", "confirm:on", "kb:on", "wt_confirm:on")
+OVERLAY_TEXT = ("c_live:msg", "pick:on", "confirm:on", "kb:on", "wt_confirm:on")
 IMPLIES = {r"m\d+_vis:on": "acc_state:in",                 # a MY PRESETS row shows only signed in
            r"u\d+_vis:on": "acc_state:up_list",            # an upload list row: the preset or WAV list page only
            r"up_(hastype|agree_st|can):(no|yes)": "acc_state:up_form",   # page-qualified options (hidden off the form)

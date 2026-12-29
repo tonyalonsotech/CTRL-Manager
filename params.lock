@@ -726,3 +726,7 @@ pl_next_vis
 pl_page
 pl_prev_fl
 pl_next_fl
+tag
+pr_tx
+pr_ty
+c_live

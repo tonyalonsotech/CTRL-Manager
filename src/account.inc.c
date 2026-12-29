@@ -292,6 +292,7 @@ static int acc_gone(mgr_t *m, long code, const reply_t *r) {
 
 static int acc_signout_req;   /* set with mu held before J_ACCOUNT: sign out instead of reading */
 
+static int up_shown(const mgr_t *m);   /* an upload page is open (upload.inc.c) */
 static void acc_job(mgr_t *m) {
     struct acc_state *a = m->acc;
     char token[80];
@@ -344,7 +345,7 @@ static void acc_job(mgr_t *m) {
         pthread_mutex_lock(&m->mu);
         j_object(s2.buf, mine_top, &u);
         a->nmine = u.n, a->more = u.total - u.n;
-        acc_say_locked(m, K_OK, "%s", u.total ? " " : "You haven't uploaded any presets yet.");
+        acc_say_locked(m, K_OK, "%s", u.total || up_shown(m) ? " " : "You haven't uploaded any presets yet.");
         pthread_mutex_unlock(&m->mu);
     } else if (rc == 0 && s2.buf && parse_reply(s2.buf, &r) && acc_gone(m, code, &r)) {
     } else {

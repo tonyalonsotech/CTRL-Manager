@@ -11,6 +11,13 @@
 #define UP_ROWS 8
 #define UP_NAME_MAX 40
 #define UP_PV_SECS 10.0
+#ifdef CTRLM_TILE
+#define UP_TITLE "PREVIEW: CHOOSE A SOUND"
+#define UP_PUT "Put a WAV, AIFF, FLAC or MP3"
+#else
+#define UP_TITLE "PREVIEW: CHOOSE A WAV"
+#define UP_PUT "Save or export a WAV"
+#endif
 enum { UP_NONE, UP_PICK, UP_FORM, UP_WAV, UP_TRIM };
 
 typedef struct { char path[PATHN * 2], name[72], sub[64]; long long mtime; } uitem_t;
@@ -31,7 +38,12 @@ struct up_state {
     char wav[PATHN * 2], wav_name[72];
     double wav_secs, start, end, wav_len;   /* (1.1.3: an END of its own; wav_len: the file's length) */
     int have_pv;
+    struct { char wav[PATHN * 2], name[72]; double len, start, end; } was;   /* the preview chosen before, for CANCEL */
 };
+static void up_was(struct up_state *u, int back) {   /* kept, or brought back */
+    if (back) memcpy(u->wav, u->was.wav, sizeof u->wav), memcpy(u->wav_name, u->was.name, sizeof u->wav_name), u->wav_len = u->was.len, u->start = u->was.start, u->end = u->was.end;
+    else memcpy(u->was.wav, u->wav, sizeof u->wav), memcpy(u->was.name, u->wav_name, sizeof u->wav_name), u->was.len = u->wav_len, u->was.start = u->start, u->was.end = u->end;
+}
 
 static int is_synth(const char *plugin) { return known_instrument(plugin); }   /* (1.3.9: by its KNOWN type) */
 
@@ -327,6 +339,14 @@ static void up_scan_presets(mgr_t *m) {   /* mu held: a few small folders */
     qsort(u->items, (size_t)u->nitems, sizeof *u->items, item_newest);
 }
 
+#ifdef CTRLM_TILE   /* (its preview editor reads more: tile/src/trim.h) */
+static const char *up_audio(const char *name) {   /* a sound's kind by its file's name, NULL: none */
+    static const char *const X[][2] = {{".wav", "WAV"}, {".wave", "WAV"}, {".aif", "AIFF"}, {".aiff", "AIFF"}, {".aifc", "AIFF"}, {".flac", "FLAC"}, {".mp3", "MP3"}};
+    const char *dot = strrchr(name, '.');
+    for (size_t i = 0; dot && i < sizeof X / sizeof X[0]; i++) if (!strcasecmp(dot, X[i][0])) return X[i][1];
+    return NULL;
+}
+#endif
 static void up_scan_wavs(mgr_t *m) {   /* mu held */
     struct up_state *u = m->up;
     free(u->items);
@@ -340,12 +360,21 @@ static void up_scan_wavs(mgr_t *m) {   /* mu held */
     struct dirent *e;
     while (d && (e = readdir(d)) && u->nitems < 512) {
         size_t l = strlen(e->d_name);
+#ifdef CTRLM_TILE
+        const char *kind = up_audio(e->d_name);
+        if (!kind || e->d_name[0] == '.') continue;
+#else
         if (l < 5 || strcasecmp(e->d_name + l - 4, ".wav") || e->d_name[0] == '.') continue;
+#endif
         uitem_t *it = &u->items[u->nitems];
         struct stat st;
         snprintf(it->path, sizeof it->path, "%s/%s", dir, e->d_name);
         if (stat(it->path, &st) || !S_ISREG(st.st_mode) || st.st_size > (256 << 20)) continue;
+#ifdef CTRLM_TILE
+        snprintf(it->name, sizeof it->name, "%.*s", (int)(l - strlen(strrchr(e->d_name, '.'))), e->d_name);
+#else
         snprintf(it->name, sizeof it->name, "%.*s", (int)(l - 4), e->d_name);
+#endif
         /* its length, from the header (the whole file isn't read here) */
         FILE *f = fopen(it->path, "rb");
         uint8_t head[4096];
@@ -358,7 +387,12 @@ static void up_scan_wavs(mgr_t *m) {   /* mu held */
                 if (!memcmp(head + i, "data", 4)) { dl = head[i + 4] | head[i + 5] << 8 | head[i + 6] << 16 | (uint32_t)head[i + 7] << 24; break; }
             double secs = (double)dl / ((double)w.ch * (w.bits / 8)) / w.rate;
             snprintf(it->sub, sizeof it->sub, "%.1f s  \xc2\xb7  %d kHz  \xc2\xb7  %s", secs, w.rate / 1000, w.ch == 1 ? "mono" : "stereo");
-        } else snprintf(it->sub, sizeof it->sub, "not a WAV CTRL Manager reads");
+        }
+#ifdef CTRLM_TILE
+        else snprintf(it->sub, sizeof it->sub, "%s  \xc2\xb7  %.1f MB", kind, (double)st.st_size / (1 << 20));
+#else
+        else snprintf(it->sub, sizeof it->sub, "not a WAV CTRL Manager reads");
+#endif
         it->mtime = (long long)st.st_mtime;
         u->nitems++;
     }
@@ -462,7 +496,11 @@ static void up_job(mgr_t *m) {
     if (u->type >= 0) snprintf(type, sizeof type, "%s", PTYPES[u->type]);
     memcpy(tab, u->tab, sizeof tab);
     ntab = u->ntab, have_pv = u->have_pv, start = u->start, end = u->end;
+#ifdef CTRLM_TILE   /* cut already, in the preview editor */
+    snprintf(wav, sizeof wav, "%s/clip.wav", m->work), end -= start, start = 0;
+#else
     snprintf(wav, sizeof wav, "%s", u->wav);
+#endif
     acc_say_locked(m, K_OK, "Uploading %s\xe2\x80\xa6", name);
     pthread_mutex_unlock(&m->mu);
 
@@ -541,7 +579,9 @@ static void up_job(mgr_t *m) {
         snprintf(rr.code, sizeof rr.code, "signed_out");
         acc_gone(m, code, &rr);
         pthread_mutex_lock(&m->mu);
+#ifndef CTRLM_TILE   /* (the tile: signed in again, the form is still there) */
         u->page = UP_NONE;
+#endif
         pthread_mutex_unlock(&m->mu);
         return;
     }
@@ -572,6 +612,7 @@ static void up_job(mgr_t *m) {
 
 /* ---- the screen ---- */
 
+static int up_shown(const mgr_t *m) { return m->up && m->up->page != UP_NONE; }
 static int up_can_send(const struct up_state *u) {
     return u->name[0] && (!is_synth(u->plugin) || u->type >= 0) && !u->tab_err[0] && u->agree;
 }
@@ -660,6 +701,7 @@ static int up_set(mgr_t *m, const char *key) {   /* mu held; 1 = the upload page
         acc_say_locked(m, K_OK, "%s", u->nitems ? "Choose the preset to upload." : "No saved presets for your CTRL plugins: save one on the MPC first.");
     } else if (!strcmp(key, "up_back")) {
         ps_stop_preview(m->ps);
+        if (u->page == UP_TRIM) up_was(u, 1);
         u->page = u->page == UP_TRIM ? UP_WAV : u->page == UP_WAV ? UP_FORM : u->page == UP_FORM ? UP_PICK : UP_NONE;
         if (u->page == UP_PICK) up_scan_presets(m);
         if (u->page == UP_WAV) up_scan_wavs(m);
@@ -670,6 +712,7 @@ static int up_set(mgr_t *m, const char *key) {   /* mu held; 1 = the upload page
         if (i < 0 || i >= u->nitems) return 1;
         if (u->page == UP_PICK) { up_choose_preset(m, i); acc_say_locked(m, K_OK, " "); }
         else if (u->page == UP_WAV) {
+            up_was(u, 0);
             snprintf(u->wav, sizeof u->wav, "%s", u->items[i].path);
             snprintf(u->wav_name, sizeof u->wav_name, "%s", u->items[i].name);
             u->wav_len = wav_file_secs(u->wav);
@@ -691,7 +734,7 @@ static int up_set(mgr_t *m, const char *key) {   /* mu held; 1 = the upload page
         u->page = UP_WAV;
         loc_previews(m, pv, sizeof pv, 0);
         if (u->nitems) acc_say_locked(m, K_OK, " ");
-        else acc_say_locked(m, K_OK, "Save or export a WAV into %s first.", pv[0] ? pv : "MPC Documents/CTRL Previews");
+        else acc_say_locked(m, K_OK, "" UP_PUT " into %s first.", pv[0] ? pv : "MPC Documents/CTRL Previews");
     }
     else if (!strcmp(key, "up_nopv")) { u->have_pv = 0; u->page = UP_FORM; }
     else if (!strcmp(key, "up_agree")) u->agree = !u->agree;
@@ -708,6 +751,7 @@ static int up_set(mgr_t *m, const char *key) {   /* mu held; 1 = the upload page
     } else if (!strcmp(key, "up_stop") && u->page == UP_TRIM) ps_stop_preview(m->ps);
     else if (!strcmp(key, "up_trim_cancel") && u->page == UP_TRIM) {   /* back to the form, the preview as it was */
         ps_stop_preview(m->ps);
+        up_was(u, 1);
         u->page = UP_FORM;
         acc_say_locked(m, K_OK, " ");
     } else if (!strcmp(key, "up_use") && u->page == UP_TRIM) {
@@ -743,7 +787,7 @@ static int up_get(mgr_t *m, const char *key, char *b, int n) {   /* mu held */
     else if (!strcmp(key, "kb_shift")) snprintf(b, n, "%d", u->kb ? 1 + u->shift : 0);   /* hidden, lower, upper */
     else if (!strcmp(key, "kb_text")) snprintf(b, n, "%s_", u->kb ? u->kbtext : "");
     else if (!strncmp(key, "kb_", 3)) snprintf(b, n, "0");
-    else if (!strcmp(key, "up_title")) snprintf(b, n, "%s", u->page == UP_PICK ? "UPLOAD A PRESET: CHOOSE ONE" : u->page == UP_WAV ? "PREVIEW: CHOOSE A WAV" : " ");
+    else if (!strcmp(key, "up_title")) snprintf(b, n, "%s", u->page == UP_PICK ? "UPLOAD A PRESET: CHOOSE ONE" : u->page == UP_WAV ? UP_TITLE : " ");
     else if (!strcmp(key, "up_file")) snprintf(b, n, "%s  \xc2\xb7  %s", strrchr(u->xpl, '/') ? strrchr(u->xpl, '/') + 1 : u->xpl, u->plugin);
     else if (!strcmp(key, "up_name_txt")) snprintf(b, n, "%s", u->name[0] ? u->name : "Tap to name it");
     else if (!strcmp(key, "up_type_txt")) snprintf(b, n, "%s", !is_synth(u->plugin) ? "Not needed for effects" : u->type >= 0 ? PTYPES[u->type] : "Choose a type");
@@ -756,8 +800,13 @@ static int up_get(mgr_t *m, const char *key, char *b, int n) {   /* mu held */
             for (int i = 0; i < u->ntab && o < n; i++) o += snprintf(b + o, (size_t)n - (size_t)o, "%s%s", i ? ", " : "", u->tab[i].name);
         } else snprintf(b, n, "%s", !strcmp(u->plugin, "CTRL Giant") ? "No custom wavetables" : "\xe2\x80\x94");
     } else if (!strcmp(key, "up_pv_txt")) {
+#ifdef CTRLM_TILE
+        if (u->have_pv) snprintf(b, n, "%s  \xc2\xb7  %.3f to %.3f s  \xc2\xb7  %.3f s", u->wav_name, u->start, u->end, u->wav_secs);
+        else snprintf(b, n, "None (optional): tap to choose a sound");
+#else
         if (u->have_pv) snprintf(b, n, "%s  \xc2\xb7  %.1f to %.1f s  \xc2\xb7  %.1f s", u->wav_name, u->start, u->end, u->wav_secs);
         else snprintf(b, n, "None (optional): tap to choose a WAV");
+#endif
     } else if (!strcmp(key, "up_agree_st")) snprintf(b, n, "%d", acc_view(m) == 3 + UP_FORM ? 1 + u->agree : 0);
     else if (!strcmp(key, "up_can")) snprintf(b, n, "%d", acc_view(m) == 3 + UP_FORM ? 1 + up_can_send(u) : 0);
     else if (!strcmp(key, "up_wav_txt")) snprintf(b, n, "%s", u->page == UP_TRIM ? u->wav_name : " ");

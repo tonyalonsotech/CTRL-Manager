@@ -51,10 +51,38 @@ def tab_groups(tui, skin_dir):
     return key + 1
 
 
+TOUCH_IMG = "sh_touch.png"
+
+
+def touch_pad(tui, skin_dir):
+    """(1.7.2, CTRL Hymn's) an MPC touch pad (XYPad) over the PRESETS page, its X and Y written to two parameters (gen_layout TOUCH_PAD); its
+    puck a clear picture. Just above the page's background."""
+    from PIL import Image
+    spec = G.TOUCH_PAD
+    Image.new("RGBA", (2, 2), (0, 0, 0, 0)).save(os.path.join(skin_dir, TOUCH_IMG))
+    keys = [p["key"] for p in json.load(open(os.path.join(G.ROOT, "params.json"), encoding="utf-8"))["params"]]
+    byname = {d["key"]: d for d in tui["pageData"]["componentDefinitions"]["localComponentDefinitions"]}
+    tab = next((t for t in tui["pageData"]["tabs"] if t["tabName"] == spec["page"]), None)
+    if tab is None:
+        sys.exit("skin_post: no page %s" % spec["page"])
+    page = tab["componentDefinition"] if "componentDefinition" in tab else byname[tab["componentName"]]["value"]
+    comps = page["componentsData"]
+    at = next((i + 1 for i, c in enumerate(comps) if c["componentData"].get("name") == "Background"), 0)
+    comps.insert(at, {
+        "version": 2,
+        "componentData": {"version": 1, "name": "touch", "type": "XYPad",
+                          "data": {"version": 1, "xPositionHandle": "Parameter %d" % keys.index(spec["x"]),
+                                   "yPositionHandle": "Parameter %d" % keys.index(spec["y"]), "image": TOUCH_IMG}},
+        "handle remapping": {"version": 1, "map": []},
+        "bounds": {"version": 2, "acceptsHWFocus": "No", "showWhenDataModelInvalid": "Show", "whenVisible": "Always",
+                   "boundsType": "Absolute", "bounds": "%d %d %d %d" % tuple(spec["box"]), "additionalInvalidatingHandles": []}})
+
+
 def main():
     ps = os.path.join(sys.argv[1], "Plugin Skins")
     path = os.path.join(ps, "TUI.json")
     tui = json.load(open(path, encoding="utf-8"))
+    touch_pad(tui, ps)
     keys = tab_groups(tui, ps)
     open(path, "w", encoding="utf-8").write(json.dumps(tui, separators=(",", ":")))
     print("skin_post: %d pages on %d function keys" % (len(tui["pageData"]["tabs"]), keys))

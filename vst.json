@@ -2,7 +2,7 @@
   "name": "CTRL Manager",
   "vendor": "CTRL",
   "uid": "CtRm",
-  "version": 1700,
+  "version": 1800,
   "so": "ctrl_manager.so",
   "params": "params.json",
   "layout": "layout.conf",
@@ -20,10 +20,16 @@
   "build": {
     "root": ".",
     "sources": [
-      "src/manager.c"
+      "src/manager.c",
+      "src/live/mgr_live.cpp",
+      "src/live/overlay.cpp",
+      "src/live/canvas.cpp",
+      "src/live/drm_screen.cpp"
     ],
     "cflags": [
-      "-Isrc"
+      "-Isrc",
+      "-Isrc/live",
+      "-O3"
     ],
     "libs": [
       "-lpthread",
