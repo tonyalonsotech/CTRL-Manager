@@ -1,9 +1,10 @@
 # Building CTRL Manager from source
 
-The user manual is [README.md](../README.md). This file is for building the plugin from this repository.
+The user manual of the CTRL Manager App is [README.md](../README.md). This file is for building the CTRL Manager plugin (1.8.0, its last
+version) from this repository.
 
 The CTRL Manager App's complete source, with its own build steps (`BUILDING.md`), is a zip in the same release as its download:
-[CTRL-Manager-Tile-1.1.0-source.zip](https://github.com/tonyalonsotech/CTRL-Manager/releases/download/v1.8.0/CTRL-Manager-Tile-1.1.0-source.zip).
+[CTRL-Manager-Tile-2.4.0-source.zip](https://github.com/tonyalonsotech/CTRL-Manager/releases/download/app-v2.4.0/CTRL-Manager-Tile-2.4.0-source.zip).
 
 CTRL Manager is built on [mpc-vst-plugins](https://github.com/open-mpc/mpc-vst-plugins) (UID `CtRm`).
 
